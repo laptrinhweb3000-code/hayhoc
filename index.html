@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>HayHoc - Cổng Học Tập và Công Cụ Giáo Viên</title>
+  <title>HayHoc - Cổng Học Tập và Chấm Bài AI</title>
   <style>
     :root {
       --bg: #f8fafc;
@@ -180,24 +180,6 @@
     }
     .pin-submit:hover { background: var(--primary-hover); }
     .pin-error { color: #dc2626; font-size: 0.85rem; margin-top: 0.65rem; min-height: 1.2em; }
-    .toast {
-      position: fixed;
-      bottom: 1.25rem;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: #0f172a;
-      color: #fff;
-      padding: 0.75rem 1.25rem;
-      border-radius: 10px;
-      font-size: 0.9rem;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.25s ease;
-      z-index: 100;
-      text-align: center;
-      max-width: 90vw;
-    }
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     footer {
       text-align: center;
       padding: 1.25rem;
@@ -212,7 +194,7 @@
       <span class="brand-badge">🎓</span>
       <span>HayHoc</span>
     </div>
-    <p>Cổng truy cập nhanh hệ thống Bài giảng tương tác, Mô phỏng Vật lý và Công cụ Chấm bài AI</p>
+    <p>Cổng truy cập nhanh hệ thống Bài giảng tương tác, Mô phỏng Vật lý và Chấm bài AI</p>
   </header>
 
   <main>
@@ -230,7 +212,7 @@
     <section id="sec-teacher" class="section">
       <div id="teacher-lock" class="pin-box">
         <h3>Khu vực dành cho Giáo viên</h3>
-        <p>Nhập mã PIN để mở nhanh các công cụ chấm bài và xử lý đề thi.</p>
+        <p>Nhập mã PIN để mở nhanh các công cụ chấm bài và quản trị lớp học.</p>
         <form class="pin-form" onsubmit="unlockTeacher(event)">
           <input type="password" id="pin-input" class="pin-input" placeholder="••••" inputmode="numeric" autocomplete="off">
           <button type="submit" class="pin-submit">Mở khóa</button>
@@ -241,14 +223,19 @@
     </section>
   </main>
 
-  <div id="toast" class="toast"></div>
   <footer>© 2026 HayHoc — Hệ sinh thái học tập Toán và KHTN</footer>
 
   <script>
-    // 1. MÃ PIN GÓC GIÁO VIÊN (đổi tùy ý, hoặc để "" nếu muốn mở luôn)
+    // Mã PIN Góc Giáo Viên (đổi tùy ý, hoặc để "" nếu muốn mở luôn không cần PIN)
     const TEACHER_PIN = "1234";
 
-    // 2. DÁN LINK /exec CỦA CÁC WEB APP VÀO ĐÂY
+    const LINKS = {
+      vatly: "https://script.google.com/macros/s/AKfycbwN9w638lTxF0jyBe9__i6IfkBj8RgkveTBwvF6X3e77fwwNWaH7_jENMEfHaP2pcED/exec",
+      toan:  "https://script.google.com/macros/s/AKfycbzzN2fRZmtprvMoHzNKqd3RXARQytOaMRHhPuQNMu8U9575rrzeIsI-5QkbDdN2SBQzng/exec",
+      khtn:  "https://script.google.com/macros/s/AKfycbxBsCU1JFCjp1EyH5g0h2S-be9_CsZcsqTPNM5U18VsYCJvPjp0GNvYsotoIi2xWDhgGg/exec",
+      hsg:   "https://script.google.com/macros/s/AKfycbwOERwrd7H8qMwEjdPmpPQ5EEP10EorvN1o5MjIDRzjCQ1rP776VgakYh1DtiLL5ASoOQ/exec"
+    };
+
     const APPS = {
       student: [
         {
@@ -258,7 +245,7 @@
           icon: "⚛️",
           iconBg: "#eff6ff",
           desc: "Kho bài mô phỏng Vật lý tương tác trực quan, bài tập tự luyện và bảng nháp hình học.",
-          url: "THAY_LINK_WEBAPP_VAT_LY_VAO_DAY"
+          url: LINKS.vatly
         },
         {
           title: "Toán THCS 6–9 và Nộp bài AI",
@@ -267,7 +254,16 @@
           icon: "📐",
           iconBg: "#ecfdf5",
           desc: "Kho bài giảng HTML tương tác đủ 4 khối 6–9, nộp bài tập và quét phiếu trả lời trắc nghiệm.",
-          url: "THAY_LINK_WEBAPP_TOAN_VAO_DAY"
+          url: LINKS.toan
+        },
+        {
+          title: "Vật lý HSG (Thang 20 điểm)",
+          version: "HSG 20đ",
+          badgeClass: "amber",
+          icon: "🏆",
+          iconBg: "#fffbeb",
+          desc: "Cổng nộp bài, chấm điểm và tra cứu kết quả luyện thi Học sinh giỏi Vật lý thang 20 điểm.",
+          url: LINKS.hsg
         }
       ],
       teacher: [
@@ -278,67 +274,54 @@
           icon: "🧪",
           iconBg: "#ecfdf5",
           desc: "Quản trị giáo viên thang 10 điểm, khóa cấu hình đề thi, kế thừa barem và chấm tự luận.",
-          url: "THAY_LINK_WEBAPP_KHTN_VAO_DAY"
+          url: LINKS.khtn
         },
         {
-          title: "Dịch đề thi Vật lý Anh - Việt",
-          version: "Drive AI",
-          badgeClass: "",
-          icon: "🌐",
-          iconBg: "#eff6ff",
-          desc: "Tự động dịch trọn bộ thư mục đề thi QP/MS tiếng Anh sang PDF giữ bố cục và file Word.",
-          url: "THAY_LINK_WEBAPP_DICH_DE_VAO_DAY"
-        },
-        {
-          title: "Chuyển PDF Scan sang Word",
-          version: "Đa môn",
+          title: "Chấm điểm Vật lý HSG 20 điểm",
+          version: "Thang 20đ",
           badgeClass: "amber",
-          icon: "📄",
+          icon: "🏆",
           iconBg: "#fffbeb",
-          desc: "Chuyển đổi tài liệu PDF dạng ảnh scan sang file .docx, hỗ trợ lọc ảnh và tách trang tự động.",
-          url: "THAY_LINK_WEBAPP_SCAN_VAO_DAY"
+          desc: "Hệ thống chấm điểm tự động và quản lý bài thi đội tuyển Học sinh giỏi Vật lý.",
+          url: LINKS.hsg
         },
         {
-          title: "Xử lý Tài liệu trên Drive",
-          version: "LaTeX / PDF",
+          title: "Quản trị Chấm Toán THCS 6–9",
+          version: "v3.0",
           badgeClass: "purple",
-          icon: "🛠️",
+          icon: "📐",
           iconBg: "#f5f3ff",
-          desc: "Chuyển đổi công thức LaTeX, xuất tài liệu chuẩn in PDF và hình ảnh độ phân giải 300 DPI.",
-          url: "THAY_LINK_WEBAPP_TAI_LIEU_VAO_DAY"
+          desc: "Chấm bài tự động 4 khối 6–9, tổng hợp bảng điểm và quản lý kho bài giảng Toán.",
+          url: LINKS.toan
+        },
+        {
+          title: "Quản trị Mô phỏng Vật lý",
+          version: "v3.1",
+          badgeClass: "",
+          icon: "⚛️",
+          iconBg: "#eff6ff",
+          desc: "Quản lý học liệu mô phỏng, giao bài tập tự luyện và theo dõi tiến độ học sinh.",
+          url: LINKS.vatly
         }
       ]
     };
 
     function renderCards(list, containerId) {
       const el = document.getElementById(containerId);
-      el.innerHTML = list.map(app => {
-        const isReady = app.url && app.url.startsWith("http");
-        const href = isReady ? app.url : "#";
-        const target = isReady ? 'target="_blank" rel="noopener noreferrer"' : 'onclick="warnMissing(event)"';
-        return `
-          <a class="card" href="${href}" ${target}>
-            <div class="card-top">
-              <div class="icon-box" style="background:${app.iconBg}">${app.icon}</div>
-              <span class="tag ${app.badgeClass}">${app.version}</span>
-            </div>
-            <h2>${app.title}</h2>
-            <p>${app.desc}</p>
-            <div class="card-footer">
-              <span>${isReady ? "Mở ứng dụng" : "Chưa gắn đường dẫn"}</span>
-              <span>→</span>
-            </div>
-          </a>
-        `;
-      }).join("");
-    }
-
-    function warnMissing(e) {
-      e.preventDefault();
-      const t = document.getElementById("toast");
-      t.textContent = "Chưa gắn link /exec — hãy mở file index.html trên GitHub để dán đường dẫn ứng dụng này.";
-      t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 3200);
+      el.innerHTML = list.map(app => `
+        <a class="card" href="${app.url}" target="_blank" rel="noopener noreferrer">
+          <div class="card-top">
+            <div class="icon-box" style="background:${app.iconBg}">${app.icon}</div>
+            <span class="tag ${app.badgeClass}">${app.version}</span>
+          </div>
+          <h2>${app.title}</h2>
+          <p>${app.desc}</p>
+          <div class="card-footer">
+            <span>Mở ứng dụng</span>
+            <span>→</span>
+          </div>
+        </a>
+      `).join("");
     }
 
     function switchTab(tab) {
