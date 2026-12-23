@@ -160,8 +160,6 @@
       border: 1px solid #cbd5e1;
       border-radius: 10px;
       font-size: 1rem;
-      text-align: center;
-      letter-spacing: 0.2em;
       outline: none;
     }
     .pin-input:focus { border-color: var(--primary); }
@@ -173,6 +171,7 @@
       border-radius: 10px;
       font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
     }
     .pin-submit:hover { background: var(--primary-hover); }
     .pin-error { color: #dc2626; font-size: 0.85rem; margin-top: 0.65rem; min-height: 1.2em; }
@@ -213,9 +212,9 @@
     <section id="sec-teacher" class="section">
       <div id="teacher-lock" class="pin-box">
         <h3>Khu vực dành cho Giáo viên</h3>
-        <p>Nhập mã PIN để mở nhanh các công cụ chấm bài và quản trị lớp học.</p>
+        <p>Nhập mật khẩu để mở nhanh các công cụ chấm bài và quản trị lớp học.</p>
         <form class="pin-form" onsubmit="unlockTeacher(event)">
-          <input type="password" id="pin-input" class="pin-input" placeholder="••••" inputmode="numeric" autocomplete="off">
+          <input type="password" id="pin-input" class="pin-input" placeholder="Nhập mật khẩu" autocomplete="off">
           <button type="submit" class="pin-submit">Mở khóa</button>
         </form>
         <div class="pin-error" id="pin-error"></div>
@@ -229,8 +228,8 @@
   </footer>
 
   <script>
-    // Mã PIN Góc Giáo Viên (đổi tùy ý, hoặc để "" nếu muốn mở luôn không cần PIN)
-    const TEACHER_PIN = "1234";
+    // Mật khẩu Góc Giáo Viên (đổi tùy ý, hoặc để "" nếu muốn mở luôn không cần mật khẩu)
+    const TEACHER_PASS = "Ledc@997348";
 
     const LINKS = {
       vatly: "https://script.google.com/macros/s/AKfycbwN9w638lTxF0jyBe9__i6IfkBj8RgkveTBwvF6X3e77fwwNWaH7_jENMEfHaP2pcED/exec",
@@ -334,7 +333,7 @@
       document.getElementById("sec-teacher").classList.toggle("active", tab === "teacher");
 
       if (tab === "teacher") {
-        const unlocked = !TEACHER_PIN || sessionStorage.getItem("hayhoc_teacher_ok") === "1";
+        const unlocked = !TEACHER_PASS || sessionStorage.getItem("hayhoc_teacher_ok") === "1";
         document.getElementById("teacher-lock").style.display = unlocked ? "none" : "block";
         document.getElementById("grid-teacher").style.display = unlocked ? "grid" : "none";
         if (!unlocked) setTimeout(() => document.getElementById("pin-input").focus(), 100);
@@ -345,12 +344,12 @@
       e.preventDefault();
       const val = document.getElementById("pin-input").value.trim();
       const err = document.getElementById("pin-error");
-      if (val === TEACHER_PIN) {
+      if (val === TEACHER_PASS) {
         sessionStorage.setItem("hayhoc_teacher_ok", "1");
         err.textContent = "";
         switchTab("teacher");
       } else {
-        err.textContent = "Mã PIN chưa đúng, vui lòng thử lại.";
+        err.textContent = "Mật khẩu chưa đúng, vui lòng thử lại.";
         document.getElementById("pin-input").select();
       }
     }
