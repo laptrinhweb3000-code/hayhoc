@@ -13,16 +13,13 @@
     :root {
       --bg-page: #f2f6fb;
       --bg-card: #ffffff;
-      --bg-header: #ffffff;
       --text-main: #0f172a;
       --text-sub: #475569;
-      --text-muted: #64748b;
       --border: #e2e8f0;
       --primary: #1d4ed8;
       --primary-hover: #1e40af;
-      --accent-teal: #0f766e;
       --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 12px 30px rgba(15, 23, 42, 0.09);
+      --shadow-md: 0 14px 34px rgba(15, 23, 42, 0.11);
       --radius-lg: 18px;
       --radius-pill: 999px;
     }
@@ -47,11 +44,11 @@
       flex-direction: column;
     }
 
-    /* Full-width Responsive Hero Banner (Chiều cao cố định hợp lý, chiều rộng co giãn 100%) */
+    /* Full-width Responsive Hero Banner (Chiều cao gọn cố định, chiều rộng 100%) */
     .site-header {
       position: relative;
       width: 100%;
-      min-height: 138px;
+      min-height: 136px;
       background: linear-gradient(100deg, #f5f9ff 0%, #ffffff 48%, #f1fbf7 100%);
       border-bottom: 1px solid var(--border);
       overflow: hidden;
@@ -59,7 +56,6 @@
       align-items: center;
     }
 
-    /* Họa tiết sóng góc trái & phải bám sát 2 mép trình duyệt */
     .wave-bg {
       position: absolute;
       pointer-events: none;
@@ -99,8 +95,8 @@
     }
 
     .brand-logo {
-      width: 68px;
-      height: 68px;
+      width: 66px;
+      height: 66px;
       flex-shrink: 0;
       filter: drop-shadow(0 6px 12px rgba(37, 99, 235, 0.18));
     }
@@ -153,8 +149,6 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      margin: 0;
-      padding: 0;
     }
 
     .banner-features li {
@@ -179,7 +173,7 @@
       width: 100%;
       max-width: 100%;
       flex: 1;
-      padding: clamp(24px, 3vw, 40px) clamp(16px, 3vw, 48px) 48px;
+      padding: clamp(20px, 2.4vw, 32px) clamp(16px, 3vw, 48px) 44px;
       display: flex;
       flex-direction: column;
       align-items: stretch;
@@ -190,7 +184,7 @@
       width: 100%;
       display: flex;
       justify-content: center;
-      margin-bottom: clamp(24px, 2.8vw, 36px);
+      margin-bottom: clamp(20px, 2.4vw, 30px);
     }
 
     .tab-switcher {
@@ -231,7 +225,7 @@
       box-shadow: 0 4px 14px rgba(29, 78, 216, 0.28);
     }
 
-    /* Full-width Card Grid */
+    /* Panels & Full-width Grid */
     .tab-panel {
       display: none;
       width: 100%;
@@ -259,103 +253,159 @@
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 
+    /* Interactive App Card */
     .app-card {
       background: var(--bg-card);
-      border: 1px solid rgba(226, 232, 240, 0.9);
+      border: 1px solid rgba(203, 213, 225, 0.85);
       border-radius: var(--radius-lg);
-      padding: clamp(22px, 2.2vw, 30px);
+      overflow: hidden;
       text-decoration: none;
       color: inherit;
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      min-height: 230px;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
     }
 
     .app-card:hover {
       transform: translateY(-4px);
       box-shadow: var(--shadow-md);
-      border-color: #cbd5e1;
+      border-color: #93c5fd;
+    }
+
+    /* Mini Window Top Bar */
+    .preview-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 13px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      color: #475569;
+      gap: 8px;
+    }
+
+    .dots {
+      display: inline-flex;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .dot.r { background: #f87171; }
+    .dot.y { background: #fbbf24; }
+    .dot.g { background: #34d399; }
+
+    .topbar-hint {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #2563eb;
+      background: #eff6ff;
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+
+    /* Live Interactive Stage */
+    .stage-box {
+      position: relative;
+      width: 100%;
+      height: clamp(220px, 24vw, 275px);
+      background: #f8fafc;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+      user-select: none;
+    }
+
+    .stage-box svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .stage-readout {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      background: rgba(15, 23, 42, 0.85);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 8px;
+      pointer-events: none;
+      backdrop-filter: blur(4px);
+    }
+
+    /* Card Content Body */
+    .card-body {
+      padding: 18px 22px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
     }
 
     .card-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
+    }
+
+    .card-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
     }
 
     .card-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
 
-    .icon-math {
-      background: #e6f7ef;
-      color: #059669;
-    }
+    .icon-math { background: #e6f7ef; color: #059669; }
+    .icon-physics { background: #ede9fe; color: #6d28d9; }
+    .icon-hsg { background: #fef3c7; color: #d97706; }
+    .icon-khtn { background: #e0f2fe; color: #0284c7; }
 
-    .icon-physics {
-      background: #ede9fe;
-      color: #6d28d9;
-    }
-
-    .icon-hsg {
-      background: #fef3c7;
-      color: #d97706;
-    }
-
-    .icon-khtn {
-      background: #e0f2fe;
-      color: #0284c7;
+    .card-title {
+      font-size: clamp(17px, 1.25vw, 20px);
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--text-main);
     }
 
     .card-badge {
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
-      padding: 5px 12px;
+      padding: 4px 11px;
       border-radius: var(--radius-pill);
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
-    .badge-math {
-      background: #e6f7ef;
-      color: #047857;
-    }
-
-    .badge-physics {
-      background: #eff6ff;
-      color: #1d4ed8;
-    }
-
-    .badge-hsg {
-      background: #fffbeb;
-      color: #b45309;
-    }
-
-    .badge-khtn {
-      background: #e0f2fe;
-      color: #0369a1;
-    }
-
-    .card-title {
-      font-size: clamp(18px, 1.35vw, 22px);
-      font-weight: 800;
-      line-height: 1.3;
-      color: var(--text-main);
-      margin-top: 2px;
-    }
+    .badge-math { background: #e6f7ef; color: #047857; }
+    .badge-physics { background: #eff6ff; color: #1d4ed8; }
+    .badge-hsg { background: #fffbeb; color: #b45309; }
+    .badge-khtn { background: #e0f2fe; color: #0369a1; }
 
     .card-desc {
-      font-size: 15px;
-      line-height: 1.6;
+      font-size: 14.5px;
+      line-height: 1.55;
       color: var(--text-sub);
       flex: 1;
     }
@@ -364,14 +414,15 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-top: 8px;
-      font-size: 15px;
+      padding-top: 10px;
+      border-top: 1px dashed #e2e8f0;
+      font-size: 14.5px;
       font-weight: 700;
       color: var(--primary);
     }
 
     .card-arrow {
-      font-size: 18px;
+      font-size: 17px;
       transition: transform 0.2s ease;
     }
 
@@ -379,11 +430,24 @@
       transform: translateX(4px);
     }
 
+    /* Teacher Cards (Compact) */
+    .teacher-card {
+      padding: 22px;
+      gap: 14px;
+      min-height: 220px;
+    }
+
+    .teacher-card .card-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+    }
+
     /* Teacher Password Gate */
     .gate-box {
       width: 100%;
       max-width: 460px;
-      margin: 8px auto 0;
+      margin: 10px auto 0;
       background: #ffffff;
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
@@ -457,7 +521,7 @@
       width: 100%;
       background: #ffffff;
       border-top: 1px solid var(--border);
-      padding: 16px clamp(16px, 3vw, 48px);
+      padding: 15px clamp(16px, 3vw, 48px);
       text-align: center;
       font-size: 14px;
       color: var(--text-sub);
@@ -474,7 +538,7 @@
       }
     }
 
-    @media (max-width: 900px) {
+    @media (max-width: 980px) {
       .cards-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
@@ -498,10 +562,14 @@
       }
     }
 
-    @media (max-width: 620px) {
+    @media (max-width: 660px) {
       .cards-grid,
       .cards-grid.teacher-grid {
         grid-template-columns: 1fr;
+      }
+
+      .stage-box {
+        height: 225px;
       }
 
       .tab-btn {
@@ -518,7 +586,6 @@
 <body>
   <!-- Full-width Responsive Hero Banner -->
   <header class="site-header" aria-label="Banner HayHoc — Soroban Tri Trung">
-    <!-- Sóng trang trí góc dưới trái -->
     <svg class="wave-bg wave-left" viewBox="0 0 360 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <path d="M0 30C65 36 105 92 185 88C250 85 295 104 360 120H0V30Z" fill="url(#waveGradL1)" opacity="0.22"/>
       <path d="M0 62C58 66 96 106 174 102C225 99 262 112 308 120H0V62Z" fill="url(#waveGradL2)" opacity="0.9"/>
@@ -535,7 +602,6 @@
       </defs>
     </svg>
 
-    <!-- Sóng trang trí góc trên phải -->
     <svg class="wave-bg wave-right" viewBox="0 0 360 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <path d="M0 0H360V95C295 88 265 42 188 45C118 48 68 18 0 0Z" fill="url(#waveGradR1)" opacity="0.18"/>
       <path d="M90 0H360V64C305 58 278 24 214 26C162 28 130 10 90 0Z" fill="url(#waveGradR2)" opacity="0.92"/>
@@ -553,7 +619,6 @@
     </svg>
 
     <div class="banner-inner">
-      <!-- Cụm trái: Logo + Thương hiệu + Hotline -->
       <div class="brand-block">
         <svg class="brand-logo" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path d="M36 10L6 25L36 40L66 25L36 10Z" fill="url(#capTop)"/>
@@ -585,7 +650,6 @@
         </div>
       </div>
 
-      <!-- Cụm phải: 3 nội dung nổi bật -->
       <ul class="banner-features">
         <li>
           <svg class="feat-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
@@ -618,74 +682,189 @@
       </div>
     </nav>
 
-    <!-- Góc Học Sinh: Thứ tự Toán → Mô phỏng → HSG lý -->
+    <!-- GÓC HỌC SINH: Thứ tự Toán → Mô phỏng → HSG lý (Tương tác Mini + Nhấn để mở) -->
     <section class="tab-panel active" id="panel-student" role="tabpanel" aria-labelledby="tab-student">
       <div class="cards-grid">
-        <!-- 1. Toán -->
+
+        <!-- 1. Toán THCS 6–9 -->
         <a class="app-card" href="https://script.google.com/macros/s/AKfycbzzN2fRZmtprvMoHzNKqd3RXARQytOaMRHhPuQNMu8U9575rrzeIsI-5QkbDdN2SBQzng/exec" target="_blank" rel="noopener noreferrer">
-          <div class="card-top">
-            <span class="card-icon icon-math" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 20h18L3 4v16z"></path>
-                <path d="M7 16h6"></path>
-              </svg>
-            </span>
-            <span class="card-badge badge-math">v3.0</span>
+          <div class="preview-topbar">
+            <span class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></span>
+            <span>Toán 6–9 &amp; AI-OCR</span>
+            <span class="topbar-hint">Rê chuột tương tác</span>
           </div>
-          <h2 class="card-title">Toán THCS 6–9 và Nộp bài AI</h2>
-          <p class="card-desc">Kho bài giảng HTML tương tác đủ 4 khối 6–9, nộp bài tập và quét phiếu trả lời trắc nghiệm.</p>
-          <div class="card-footer">
-            <span>Mở ứng dụng</span>
-            <span class="card-arrow" aria-hidden="true">→</span>
+
+          <div class="stage-box" id="stage-math">
+            <svg viewBox="0 0 420 250" id="svg-math" aria-hidden="true">
+              <defs>
+                <pattern id="mathGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+                  <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#e2e8f0" stroke-width="1"/>
+                </pattern>
+              </defs>
+              <rect width="420" height="250" fill="#ffffff"/>
+              <rect width="420" height="250" fill="url(#mathGrid)"/>
+              <line x1="20" y1="185" x2="395" y2="185" stroke="#64748b" stroke-width="1.6"/>
+              <line x1="170" y1="18" x2="170" y2="232" stroke="#64748b" stroke-width="1.6"/>
+              <text x="398" y="189" font-size="12" font-weight="700" fill="#475569">x</text>
+              <text x="176" y="24" font-size="12" font-weight="700" fill="#475569">y</text>
+              <text x="157" y="200" font-size="11" fill="#64748b">O</text>
+              <path id="math-parabola" d="" fill="none" stroke="#059669" stroke-width="2.8" stroke-linecap="round"/>
+              <line x1="40" y1="145" x2="340" y2="55" stroke="#2563eb" stroke-width="2" stroke-dasharray="5 4"/>
+              <line id="math-vx" x1="220" y1="185" x2="220" y2="110" stroke="#10b981" stroke-width="1.2" stroke-dasharray="3 3"/>
+              <line id="math-vy" x1="170" y1="110" x2="220" y2="110" stroke="#10b981" stroke-width="1.2" stroke-dasharray="3 3"/>
+              <circle id="math-pt" cx="220" cy="110" r="6" fill="#059669" stroke="#ffffff" stroke-width="2"/>
+              <g transform="translate(275, 16)">
+                <rect width="130" height="96" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2"/>
+                <text x="10" y="20" font-size="10.5" font-weight="800" fill="#065f46">AI-OCR Phiếu TN</text>
+                <g transform="translate(10, 30)">
+                  <text x="0" y="11" font-size="9.5" fill="#334155">1.</text>
+                  <circle cx="22" cy="8" r="4.5" fill="#fff" stroke="#94a3b8"/><circle cx="38" cy="8" r="4.5" fill="#10b981"/><circle cx="54" cy="8" r="4.5" fill="#fff" stroke="#94a3b8"/><circle cx="70" cy="8" r="4.5" fill="#fff" stroke="#94a3b8"/>
+                  <text x="0" y="28" font-size="9.5" fill="#334155">2.</text>
+                  <circle cx="22" cy="25" r="4.5" fill="#10b981"/><circle cx="38" cy="25" r="4.5" fill="#fff" stroke="#94a3b8"/><circle cx="54" cy="25" r="4.5" fill="#fff" stroke="#94a3b8"/><circle cx="70" cy="25" r="4.5" fill="#fff" stroke="#94a3b8"/>
+                  <text x="0" y="45" font-size="9.5" fill="#334155">3.</text>
+                  <circle cx="22" cy="42" r="4.5" fill="#fff" stroke="#94a3b8"/><circle cx="38" cy="42" r="4.5" fill="#fff" stroke="#94a3b8"/><circle cx="54" cy="42" r="4.5" fill="#10b981"/><circle cx="70" cy="42" r="4.5" fill="#fff" stroke="#94a3b8"/>
+                </g>
+                <rect id="omr-scanline" x="6" y="32" width="118" height="3" rx="1.5" fill="#10b981" opacity="0.7"/>
+              </g>
+            </svg>
+            <div class="stage-readout" id="readout-math">y = 0.57x²  •  M(0.8; 0.36)</div>
+          </div>
+
+          <div class="card-body">
+            <div class="card-top">
+              <div class="card-title-wrap">
+                <span class="card-icon icon-math" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 20h18L3 4v16z"></path>
+                    <path d="M7 16h6"></path>
+                  </svg>
+                </span>
+                <h2 class="card-title">Toán THCS 6–9 và Nộp bài AI</h2>
+              </div>
+              <span class="card-badge badge-math">v3.0</span>
+            </div>
+            <p class="card-desc">Kho bài giảng HTML tương tác đủ 4 khối 6–9, nộp bài tập và quét phiếu trả lời trắc nghiệm.</p>
+            <div class="card-footer">
+              <span>Mở ứng dụng</span>
+              <span class="card-arrow" aria-hidden="true">→</span>
+            </div>
           </div>
         </a>
 
-        <!-- 2. Mô phỏng -->
+        <!-- 2. Mô phỏng Vật lý và LMS -->
         <a class="app-card" href="https://script.google.com/macros/s/AKfycbwN9w638lTxF0jyBe9__i6IfkBj8RgkveTBwvF6X3e77fwwNWaH7_jENMEfHaP2pcED/exec" target="_blank" rel="noopener noreferrer">
-          <div class="card-top">
-            <span class="card-icon icon-physics" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="2.2"></circle>
-                <ellipse cx="12" cy="12" rx="9" ry="4"></ellipse>
-                <ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(60 12 12)"></ellipse>
-                <ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(120 12 12)"></ellipse>
-              </svg>
-            </span>
-            <span class="card-badge badge-physics">v3.2</span>
+          <div class="preview-topbar">
+            <span class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></span>
+            <span>Thí nghiệm Quang học trực tiếp</span>
+            <span class="topbar-hint">Rê chuột kéo vật AB</span>
           </div>
-          <h2 class="card-title">Mô phỏng Vật lý và LMS</h2>
-          <p class="card-desc">Kho bài mô phỏng Vật lý tương tác trực quan, bài tập tự luyện và bảng nhập hình học.</p>
-          <div class="card-footer">
-            <span>Mở ứng dụng</span>
-            <span class="card-arrow" aria-hidden="true">→</span>
+
+          <div class="stage-box" id="stage-physics">
+            <svg viewBox="0 0 420 250" id="svg-physics" aria-hidden="true">
+              <rect width="420" height="250" fill="#fafaff"/>
+              <line x1="12" y1="145" x2="408" y2="145" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6 4"/>
+              <line x1="210" y1="30" x2="210" y2="230" stroke="#4f46e5" stroke-width="3.2"/>
+              <polyline points="203,38 210,27 217,38" fill="none" stroke="#4f46e5" stroke-width="2.5" stroke-linecap="round"/>
+              <polyline points="203,222 210,233 217,222" fill="none" stroke="#4f46e5" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="210" cy="145" r="3.5" fill="#4f46e5"/>
+              <text x="215" y="162" font-size="11.5" font-weight="700" fill="#4f46e5">O</text>
+              <circle cx="142" cy="145" r="3.5" fill="#dc2626"/>
+              <text x="137" y="164" font-size="11.5" font-weight="700" fill="#dc2626">F</text>
+              <circle cx="278" cy="145" r="3.5" fill="#dc2626"/>
+              <text x="273" y="164" font-size="11.5" font-weight="700" fill="#dc2626">F'</text>
+              <line id="ray-1a" stroke="#f59e0b" stroke-width="2"/>
+              <line id="ray-1b" stroke="#f59e0b" stroke-width="2"/>
+              <line id="ray-2" stroke="#0ea5e9" stroke-width="2"/>
+              <line id="ray-v1" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4 4" opacity="0"/>
+              <line id="ray-v2" stroke="#0ea5e9" stroke-width="1.5" stroke-dasharray="4 4" opacity="0"/>
+              <line id="obj-ab" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round"/>
+              <polygon id="obj-head" fill="#0f172a"/>
+              <text id="obj-lbl" font-size="12" font-weight="800" fill="#0f172a">B</text>
+              <line id="img-ab" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round"/>
+              <polygon id="img-head" fill="#dc2626"/>
+              <text id="img-lbl" font-size="12" font-weight="800" fill="#dc2626">B'</text>
+            </svg>
+            <div class="stage-readout" id="readout-physics">d = 28.2 cm • f = 15 cm • Ảnh thật, ngược chiều</div>
+          </div>
+
+          <div class="card-body">
+            <div class="card-top">
+              <div class="card-title-wrap">
+                <span class="card-icon icon-physics" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="2.2"></circle>
+                    <ellipse cx="12" cy="12" rx="9" ry="4"></ellipse>
+                    <ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(60 12 12)"></ellipse>
+                    <ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(120 12 12)"></ellipse>
+                  </svg>
+                </span>
+                <h2 class="card-title">Mô phỏng Vật lý và LMS</h2>
+              </div>
+              <span class="card-badge badge-physics">v3.2</span>
+            </div>
+            <p class="card-desc">Kho bài mô phỏng Vật lý tương tác trực quan, bài tập tự luyện và bảng nhập hình học.</p>
+            <div class="card-footer">
+              <span>Mở ứng dụng</span>
+              <span class="card-arrow" aria-hidden="true">→</span>
+            </div>
           </div>
         </a>
 
-        <!-- 3. HSG lý -->
+        <!-- 3. Vật lý HSG (Thang 20 điểm) -->
         <a class="app-card" href="https://script.google.com/macros/s/AKfycbwOERwrd7H8qMwEjdPmpPQ5EEP10EorvN1o5MjIDRzjCQ1rP776VgakYh1DtiLL5ASoOQ/exec" target="_blank" rel="noopener noreferrer">
-          <div class="card-top">
-            <span class="card-icon icon-hsg" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M8 21h8"></path>
-                <path d="M12 17v4"></path>
-                <path d="M7 4h10v5a5 5 0 0 1-10 0V4z"></path>
-                <path d="M7 6H4v2a3 3 0 0 0 3 3"></path>
-                <path d="M17 6h3v2a3 3 0 0 1-3 3"></path>
-              </svg>
-            </span>
-            <span class="card-badge badge-hsg">HSG 20đ</span>
+          <div class="preview-topbar">
+            <span class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></span>
+            <span>Bảng chấm HSG Thang 20đ</span>
+            <span class="topbar-hint">Rê chuột soi từng câu</span>
           </div>
-          <h2 class="card-title">Vật lý HSG (Thang 20 điểm)</h2>
-          <p class="card-desc">Cổng nộp bài, chấm điểm và tra cứu kết quả luyện thi Học sinh giỏi Vật lý thang 20 điểm.</p>
-          <div class="card-footer">
-            <span>Mở ứng dụng</span>
-            <span class="card-arrow" aria-hidden="true">→</span>
+
+          <div class="stage-box" id="stage-hsg">
+            <svg viewBox="0 0 420 250" id="svg-hsg" aria-hidden="true">
+              <rect width="420" height="250" fill="#fffdf7"/>
+              <g transform="translate(76, 112)">
+                <circle cx="0" cy="0" r="46" fill="#fffbeb" stroke="#fde68a" stroke-width="8"/>
+                <circle cx="0" cy="0" r="46" fill="none" stroke="#d97706" stroke-width="8" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="26" transform="rotate(-90)"/>
+                <text x="0" y="4" text-anchor="middle" font-size="22" font-weight="900" fill="#92400e">18.25</text>
+                <text x="0" y="21" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">/ 20 điểm</text>
+              </g>
+              <g transform="translate(152, 26)">
+                <text x="0" y="10" font-size="11.5" font-weight="800" fill="#78350f">Phân tích điểm từng câu (Thang 4.0đ/câu)</text>
+                <line x1="0" y1="30" x2="246" y2="30" stroke="#fde68a" stroke-dasharray="4 3"/>
+                <line x1="0" y1="158" x2="246" y2="158" stroke="#cbd5e1" stroke-width="1.4"/>
+                <g id="hsg-bars-group"></g>
+              </g>
+            </svg>
+            <div class="stage-readout" id="readout-hsg">Câu 1 (Cơ học): 4.00 / 4.00đ — Đạt tuyệt đối</div>
+          </div>
+
+          <div class="card-body">
+            <div class="card-top">
+              <div class="card-title-wrap">
+                <span class="card-icon icon-hsg" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M8 21h8"></path>
+                    <path d="M12 17v4"></path>
+                    <path d="M7 4h10v5a5 5 0 0 1-10 0V4z"></path>
+                    <path d="M7 6H4v2a3 3 0 0 0 3 3"></path>
+                    <path d="M17 6h3v2a3 3 0 0 1-3 3"></path>
+                  </svg>
+                </span>
+                <h2 class="card-title">Vật lý HSG (Thang 20 điểm)</h2>
+              </div>
+              <span class="card-badge badge-hsg">HSG 20đ</span>
+            </div>
+            <p class="card-desc">Cổng nộp bài, chấm điểm và tra cứu kết quả luyện thi Học sinh giỏi Vật lý thang 20 điểm.</p>
+            <div class="card-footer">
+              <span>Mở ứng dụng</span>
+              <span class="card-arrow" aria-hidden="true">→</span>
+            </div>
           </div>
         </a>
+
       </div>
     </section>
 
-    <!-- Góc Giáo Viên -->
+    <!-- GÓC GIÁO VIÊN -->
     <section class="tab-panel" id="panel-teacher" role="tabpanel" aria-labelledby="tab-teacher">
       <div class="gate-box" id="teacher-gate">
         <h2>🔒 Xác thực Giáo viên</h2>
@@ -699,85 +878,55 @@
 
       <div class="cards-grid teacher-grid" id="teacher-cards" style="display: none;">
         <!-- 1. Toán -->
-        <a class="app-card" href="https://script.google.com/macros/s/AKfycbzzN2fRZmtprvMoHzNKqd3RXARQytOaMRHhPuQNMu8U9575rrzeIsI-5QkbDdN2SBQzng/exec" target="_blank" rel="noopener noreferrer">
+        <a class="app-card teacher-card" href="https://script.google.com/macros/s/AKfycbzzN2fRZmtprvMoHzNKqd3RXARQytOaMRHhPuQNMu8U9575rrzeIsI-5QkbDdN2SBQzng/exec" target="_blank" rel="noopener noreferrer">
           <div class="card-top">
             <span class="card-icon icon-math" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 20h18L3 4v16z"></path>
-                <path d="M7 16h6"></path>
-              </svg>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18L3 4v16z"></path><path d="M7 16h6"></path></svg>
             </span>
             <span class="card-badge badge-math">v3.0</span>
           </div>
           <h2 class="card-title">Chấm Toán THCS 6–9</h2>
           <p class="card-desc">Quản lý kho bài giảng, đề kiểm tra định kỳ và chấm bài AI cho học sinh lớp 6–9.</p>
-          <div class="card-footer">
-            <span>Mở ứng dụng</span>
-            <span class="card-arrow" aria-hidden="true">→</span>
-          </div>
+          <div class="card-footer"><span>Mở ứng dụng</span><span class="card-arrow">→</span></div>
         </a>
 
         <!-- 2. Mô phỏng -->
-        <a class="app-card" href="https://script.google.com/macros/s/AKfycbwN9w638lTxF0jyBe9__i6IfkBj8RgkveTBwvF6X3e77fwwNWaH7_jENMEfHaP2pcED/exec" target="_blank" rel="noopener noreferrer">
+        <a class="app-card teacher-card" href="https://script.google.com/macros/s/AKfycbwN9w638lTxF0jyBe9__i6IfkBj8RgkveTBwvF6X3e77fwwNWaH7_jENMEfHaP2pcED/exec" target="_blank" rel="noopener noreferrer">
           <div class="card-top">
             <span class="card-icon icon-physics" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="2.2"></circle>
-                <ellipse cx="12" cy="12" rx="9" ry="4"></ellipse>
-                <ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(60 12 12)"></ellipse>
-                <ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(120 12 12)"></ellipse>
-              </svg>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.2"></circle><ellipse cx="12" cy="12" rx="9" ry="4"></ellipse><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(60 12 12)"></ellipse><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(120 12 12)"></ellipse></svg>
             </span>
             <span class="card-badge badge-physics">v3.2</span>
           </div>
           <h2 class="card-title">Mô phỏng Vật lý và LMS</h2>
           <p class="card-desc">Đồng bộ kho mô phỏng, giám sát học tập 5 phút và quản lý tài khoản học sinh.</p>
-          <div class="card-footer">
-            <span>Mở ứng dụng</span>
-            <span class="card-arrow" aria-hidden="true">→</span>
-          </div>
+          <div class="card-footer"><span>Mở ứng dụng</span><span class="card-arrow">→</span></div>
         </a>
 
         <!-- 3. HSG lý -->
-        <a class="app-card" href="https://script.google.com/macros/s/AKfycbwOERwrd7H8qMwEjdPmpPQ5EEP10EorvN1o5MjIDRzjCQ1rP776VgakYh1DtiLL5ASoOQ/exec" target="_blank" rel="noopener noreferrer">
+        <a class="app-card teacher-card" href="https://script.google.com/macros/s/AKfycbwOERwrd7H8qMwEjdPmpPQ5EEP10EorvN1o5MjIDRzjCQ1rP776VgakYh1DtiLL5ASoOQ/exec" target="_blank" rel="noopener noreferrer">
           <div class="card-top">
             <span class="card-icon icon-hsg" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M8 21h8"></path>
-                <path d="M12 17v4"></path>
-                <path d="M7 4h10v5a5 5 0 0 1-10 0V4z"></path>
-                <path d="M7 6H4v2a3 3 0 0 0 3 3"></path>
-                <path d="M17 6h3v2a3 3 0 0 1-3 3"></path>
-              </svg>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8"></path><path d="M12 17v4"></path><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"></path><path d="M7 6H4v2a3 3 0 0 0 3 3"></path><path d="M17 6h3v2a3 3 0 0 1-3 3"></path></svg>
             </span>
             <span class="card-badge badge-hsg">HSG 20đ</span>
           </div>
           <h2 class="card-title">Chấm Vật lý HSG (20đ)</h2>
           <p class="card-desc">Hệ thống quản lý đề, chấm bài và tổng hợp điểm thi Học sinh giỏi Vật lý thang 20 điểm.</p>
-          <div class="card-footer">
-            <span>Mở ứng dụng</span>
-            <span class="card-arrow" aria-hidden="true">→</span>
-          </div>
+          <div class="card-footer"><span>Mở ứng dụng</span><span class="card-arrow">→</span></div>
         </a>
 
         <!-- 4. KHTN Lý - Hóa - Sinh -->
-        <a class="app-card" href="https://script.google.com/macros/s/AKfycbxBsCU1JFCjp1EyH5g0h2S-be9_CsZcsqTPNM5U18VsYCJvPjp0GNvYsotoIi2xWDhgGg/exec" target="_blank" rel="noopener noreferrer">
+        <a class="app-card teacher-card" href="https://script.google.com/macros/s/AKfycbxBsCU1JFCjp1EyH5g0h2S-be9_CsZcsqTPNM5U18VsYCJvPjp0GNvYsotoIi2xWDhgGg/exec" target="_blank" rel="noopener noreferrer">
           <div class="card-top">
             <span class="card-icon icon-khtn" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M9 3h6"></path>
-                <path d="M10 3v6.5L5.2 18a2 2 0 0 0 1.7 3h10.2a2 2 0 0 0 1.7-3L14 9.5V3"></path>
-                <path d="M8.5 14h7"></path>
-              </svg>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"></path><path d="M10 3v6.5L5.2 18a2 2 0 0 0 1.7 3h10.2a2 2 0 0 0 1.7-3L14 9.5V3"></path><path d="M8.5 14h7"></path></svg>
             </span>
             <span class="card-badge badge-khtn">v3.2</span>
           </div>
           <h2 class="card-title">Chấm KHTN (Lý – Hóa – Sinh)</h2>
           <p class="card-desc">Cổng chấm bài và quản lý kết quả kiểm tra Khoa học tự nhiên THCS.</p>
-          <div class="card-footer">
-            <span>Mở ứng dụng</span>
-            <span class="card-arrow" aria-hidden="true">→</span>
-          </div>
+          <div class="card-footer"><span>Mở ứng dụng</span><span class="card-arrow">→</span></div>
         </a>
       </div>
     </section>
@@ -815,6 +964,187 @@
         err.style.display = "block";
       }
     }
+
+    function bindPointer(el, cb) {
+      function handle(clientX) {
+        const rect = el.getBoundingClientRect();
+        if (!rect.width) return;
+        const norm = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+        cb(norm);
+      }
+      el.addEventListener("mousemove", (e) => handle(e.clientX));
+      el.addEventListener("touchmove", (e) => {
+        if (e.touches && e.touches[0]) handle(e.touches[0].clientX);
+      }, { passive: true });
+    }
+
+    /* ========= MINI-APP 1: TOÁN (PARABOL + AI-OCR) ========= */
+    (function initMathStage() {
+      const stage = document.getElementById("stage-math");
+      const pathEl = document.getElementById("math-parabola");
+      const pt = document.getElementById("math-pt");
+      const vx = document.getElementById("math-vx");
+      const vy = document.getElementById("math-vy");
+      const scan = document.getElementById("omr-scanline");
+      const readout = document.getElementById("readout-math");
+
+      function renderMath(normX) {
+        const a = 0.28 + normX * 0.45;
+        const ox = 170, oy = 185, scale = 32;
+        let d = "";
+        for (let px = 30; px <= 330; px += 4) {
+          const x = (px - ox) / scale;
+          const y = a * x * x;
+          const py = oy - y * scale;
+          if (py >= 14 && py <= 235) {
+            d += (d === "" ? "M" : "L") + px.toFixed(1) + "," + py.toFixed(1) + " ";
+          }
+        }
+        pathEl.setAttribute("d", d);
+
+        const mx = -2.2 + normX * 4.6;
+        const my = a * mx * mx;
+        const px = ox + mx * scale;
+        const py = Math.max(20, oy - my * scale);
+        pt.setAttribute("cx", px);
+        pt.setAttribute("cy", py);
+        vx.setAttribute("x1", px); vx.setAttribute("x2", px); vx.setAttribute("y2", py);
+        vy.setAttribute("y1", py); vy.setAttribute("y2", py); vy.setAttribute("x2", px);
+
+        scan.setAttribute("y", (30 + normX * 52).toFixed(1));
+        readout.textContent = `y = ${a.toFixed(2)}x²  •  M(${mx.toFixed(1)}; ${my.toFixed(2)})`;
+      }
+
+      renderMath(0.65);
+      bindPointer(stage, renderMath);
+    })();
+
+    /* ========= MINI-APP 2: VẬT LÝ (THẤU KÍNH HỘI TỤ) ========= */
+    (function initPhysicsStage() {
+      const stage = document.getElementById("stage-physics");
+      const r1a = document.getElementById("ray-1a");
+      const r1b = document.getElementById("ray-1b");
+      const r2 = document.getElementById("ray-2");
+      const rv1 = document.getElementById("ray-v1");
+      const rv2 = document.getElementById("ray-v2");
+      const objAb = document.getElementById("obj-ab");
+      const objHead = document.getElementById("obj-head");
+      const objLbl = document.getElementById("obj-lbl");
+      const imgAb = document.getElementById("img-ab");
+      const imgHead = document.getElementById("img-head");
+      const imgLbl = document.getElementById("img-lbl");
+      const readout = document.getElementById("readout-physics");
+
+      const ox = 210, oy = 145, f = 68, h = 44;
+
+      function renderLens(normX) {
+        let bx = 38 + normX * 138;
+        if (Math.abs(bx - (ox - f)) < 9) bx = bx < ox - f ? ox - f - 9 : ox - f + 9;
+        const d = ox - bx;
+        const dp = (d * f) / (d - f);
+        const by = oy - h;
+
+        objAb.setAttribute("x1", bx); objAb.setAttribute("y1", oy);
+        objAb.setAttribute("x2", bx); objAb.setAttribute("y2", by);
+        objHead.setAttribute("points", `${bx},${by - 7} ${bx - 5},${by + 3} ${bx + 5},${by + 3}`);
+        objLbl.setAttribute("x", bx - 5); objLbl.setAttribute("y", by - 12);
+
+        const imgX = ox + dp;
+        const imgH = -h * (dp / d);
+        const imgY = oy - imgH;
+        const clampedImgX = Math.max(18, Math.min(402, imgX));
+        const clampedImgY = Math.max(24, Math.min(234, imgY));
+
+        r1a.setAttribute("x1", bx); r1a.setAttribute("y1", by);
+        r1a.setAttribute("x2", ox); r1a.setAttribute("y2", by);
+
+        if (dp > 0) {
+          const endX = Math.min(406, imgX);
+          const slope1 = (oy - by) / f;
+          const endY1 = by + slope1 * (endX - ox);
+          r1b.setAttribute("x1", ox); r1b.setAttribute("y1", by);
+          r1b.setAttribute("x2", endX); r1b.setAttribute("y2", endY1);
+
+          const slope2 = (oy - by) / d;
+          const endY2 = oy + slope2 * (endX - ox);
+          r2.setAttribute("x1", bx); r2.setAttribute("y1", by);
+          r2.setAttribute("x2", endX); r2.setAttribute("y2", endY2);
+
+          rv1.setAttribute("opacity", "0");
+          rv2.setAttribute("opacity", "0");
+
+          imgAb.setAttribute("stroke-dasharray", "");
+          imgAb.setAttribute("x1", clampedImgX); imgAb.setAttribute("y1", oy);
+          imgAb.setAttribute("x2", clampedImgX); imgAb.setAttribute("y2", clampedImgY);
+          imgHead.setAttribute("points", `${clampedImgX},${clampedImgY + 7} ${clampedImgX - 5},${clampedImgY - 3} ${clampedImgX + 5},${clampedImgY - 3}`);
+          imgLbl.setAttribute("x", clampedImgX + 7); imgLbl.setAttribute("y", clampedImgY + 4);
+        } else {
+          r1b.setAttribute("x1", ox); r1b.setAttribute("y1", by);
+          r1b.setAttribute("x2", 395); r1b.setAttribute("y2", by + ((oy - by) / f) * (395 - ox));
+          r2.setAttribute("x1", bx); r2.setAttribute("y1", by);
+          r2.setAttribute("x2", 395); r2.setAttribute("y2", oy + ((oy - by) / d) * (395 - ox));
+
+          rv1.setAttribute("opacity", "0.85");
+          rv1.setAttribute("x1", ox); rv1.setAttribute("y1", by);
+          rv1.setAttribute("x2", clampedImgX); rv1.setAttribute("y2", clampedImgY);
+          rv2.setAttribute("opacity", "0.85");
+          rv2.setAttribute("x1", ox); rv2.setAttribute("y1", oy);
+          rv2.setAttribute("x2", clampedImgX); rv2.setAttribute("y2", clampedImgY);
+
+          imgAb.setAttribute("stroke-dasharray", "5 4");
+          imgAb.setAttribute("x1", clampedImgX); imgAb.setAttribute("y1", oy);
+          imgAb.setAttribute("x2", clampedImgX); imgAb.setAttribute("y2", clampedImgY);
+          imgHead.setAttribute("points", `${clampedImgX},${clampedImgY - 7} ${clampedImgX - 5},${clampedImgY + 3} ${clampedImgX + 5},${clampedImgY + 3}`);
+          imgLbl.setAttribute("x", clampedImgX - 18); imgLbl.setAttribute("y", clampedImgY - 6);
+        }
+
+        const dCm = (d / f * 15).toFixed(1);
+        const typeStr = dp > 0 ? "Ảnh thật, ngược chiều" : "Ảnh ảo, cùng chiều, lớn hơn vật";
+        readout.textContent = `d = ${dCm} cm • f = 15 cm • ${typeStr}`;
+      }
+
+      renderLens(0.32);
+      bindPointer(stage, renderLens);
+    })();
+
+    /* ========= MINI-APP 3: VẬT LÝ HSG (THANG 20Đ) ========= */
+    (function initHsgStage() {
+      const stage = document.getElementById("stage-hsg");
+      const group = document.getElementById("hsg-bars-group");
+      const readout = document.getElementById("readout-hsg");
+
+      const items = [
+        { code: "Câu 1", topic: "Cơ học", score: 4.00, note: "Đạt tuyệt đối" },
+        { code: "Câu 2", topic: "Nhiệt học", score: 3.75, note: "Đúng cân bằng nhiệt" },
+        { code: "Câu 3", topic: "Điện học DC", score: 3.50, note: "Tốt mạch cầu" },
+        { code: "Câu 4", topic: "Quang hình", score: 3.75, note: "Vẽ tia chuẩn xác" },
+        { code: "Câu 5", topic: "Thực nghiệm", score: 3.25, note: "Thiếu sai số dụng cụ" }
+      ];
+
+      function renderHsg(normX) {
+        const activeIdx = Math.min(items.length - 1, Math.floor(normX * items.length));
+        group.innerHTML = "";
+        items.forEach((it, idx) => {
+          const x = 10 + idx * 48;
+          const barH = (it.score / 4.0) * 124;
+          const y = 158 - barH;
+          const isAct = idx === activeIdx;
+          const fill = isAct ? "#d97706" : "#fbbf24";
+          const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+          g.innerHTML = `
+            <rect x="${x}" y="${y}" width="30" height="${barH}" rx="6" fill="${fill}" opacity="${isAct ? 1 : 0.72}"/>
+            <text x="${x + 15}" y="${y - 6}" text-anchor="middle" font-size="10.5" font-weight="800" fill="${isAct ? '#92400e' : '#78350f'}">${it.score.toFixed(2)}</text>
+            <text x="${x + 15}" y="174" text-anchor="middle" font-size="10.5" font-weight="${isAct ? 800 : 600}" fill="${isAct ? '#92400e' : '#475569'}">${it.code}</text>
+          `;
+          group.appendChild(g);
+        });
+        const cur = items[activeIdx];
+        readout.textContent = `${cur.code} (${cur.topic}): ${cur.score.toFixed(2)} / 4.00đ — ${cur.note}`;
+      }
+
+      renderHsg(0.05);
+      bindPointer(stage, renderHsg);
+    })();
   </script>
 </body>
 </html>
