@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>HayHoc — Soroban Tri Trung</title>
   <meta name="theme-color" content="#1d4ed8" />
   <meta name="description" content="Cổng học tập HayHoc — Soroban Tri Trung: Toán THCS 6–9, Mô phỏng Vật lý và LMS, Vật lý HSG thang 20 điểm." />
@@ -683,37 +683,102 @@
       }
     }
 
-    @media (max-width: 740px) {
-      .site-header {
-        min-height: auto;
-      }
+    /* Chế độ tự động thu nhỏ tỉ lệ chuẩn cho Điện thoại (Đứng & Ngang) và Tablet */
+    .site-header.is-scaled {
+      min-height: 0;
+      display: block;
+    }
 
-      .banner-inner {
-        flex-direction: column;
-        align-items: flex-start;
-        flex-wrap: wrap;
-        gap: 12px;
-        padding: 16px 18px;
-      }
+    .site-header.is-scaled .banner-inner {
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform-origin: top left;
+    }
 
-      .brand-logo {
-        width: 54px;
-        height: 54px;
-      }
+    /* Điện thoại xoay ngang / Tablet (600px - 1023px): giữ nguyên bố cục 1 hàng 3 cột ở chuẩn 1040px rồi thu tỉ lệ vừa khít */
+    .site-header.scale-landscape .banner-inner {
+      width: 1040px;
+      height: 136px;
+      padding: 12px 24px;
+      gap: 14px;
+      flex-wrap: nowrap;
+    }
 
-      .banner-center {
-        width: 100%;
-        height: 108px;
-      }
+    /* Điện thoại đứng (< 600px): bố cục 2 tầng siêu gọn ở chuẩn 540px rồi thu tỉ lệ vừa khít 100% chiều rộng */
+    .site-header.scale-portrait .banner-inner {
+      width: 540px;
+      height: 176px;
+      padding: 12px 16px 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      align-content: space-between;
+      gap: 4px 10px;
+    }
 
-      .banner-features li {
-        white-space: normal;
-      }
+    .site-header.scale-portrait .brand-logo {
+      width: 48px;
+      height: 48px;
+    }
 
-      .slogan-pill {
-        font-size: 12.5px;
-        padding: 6px 14px;
-      }
+    .site-header.scale-portrait .brand-block {
+      gap: 10px;
+    }
+
+    .site-header.scale-portrait .brand-title {
+      font-size: 23px;
+    }
+
+    .site-header.scale-portrait .brand-sub {
+      font-size: 12.5px;
+    }
+
+    .site-header.scale-portrait .hotline-pill {
+      font-size: 12px;
+      padding: 4px 11px;
+    }
+
+    .site-header.scale-portrait .banner-features {
+      gap: 5px;
+    }
+
+    .site-header.scale-portrait .banner-features li {
+      font-size: 12.5px;
+      gap: 6px;
+    }
+
+    .site-header.scale-portrait .feat-check {
+      width: 15px;
+      height: 15px;
+    }
+
+    .site-header.scale-portrait .banner-center {
+      order: 3;
+      flex: 1 0 100%;
+      width: 100%;
+      height: 78px;
+    }
+
+    .site-header.scale-portrait .opt4-wrap {
+      height: 78px;
+      max-width: 100%;
+      gap: 2px;
+    }
+
+    .site-header.scale-portrait .slogan-stage {
+      height: 30px;
+    }
+
+    .site-header.scale-portrait .slogan-pill {
+      font-size: 12.5px;
+      padding: 4px 14px;
+    }
+
+    .site-header.scale-portrait .opt4-atom-below {
+      width: 36px;
+      height: 36px;
     }
 
     @media (max-width: 660px) {
@@ -830,7 +895,7 @@
           <!-- Dòng khẩu hiệu chuyển cảnh -->
           <div class="slogan-stage" id="banner-slogan-stage">
             <div class="slogan-pill active">✨ Trực quan từng hiện tượng — Hiểu sâu bản chất</div>
-            <div class="slogan-pill">📐 Vững chắc Toán – Lý THCS • Chấm bài AI tức thì</div>
+            <div class="slogan-pill">📐 Vững chắc Toán – Lý • Chấm bài AI tức thì</div>
             <div class="slogan-pill">🏆 Tích cực làm bài — Thành công ngày mai</div>
           </div>
           <div class="slogan-dots" id="banner-slogan-dots">
@@ -1197,7 +1262,7 @@
 
   <script>
     // Thay bằng mật khẩu Góc Giáo Viên hiện tại của bạn trước khi đưa lên GitHub
-    const TEACHER_PASSWORD = "THAY_MAT_KHAU_CUA_BAN";
+    const TEACHER_PASSWORD = "Ledc@997348";
 
     function switchTab(tab) {
       const isStudent = tab === "student";
@@ -1440,6 +1505,40 @@
 
       renderKhtn(0.1);
       bindPointer(stage, renderKhtn);
+    })();
+
+    /* ========= TỰ ĐỘNG THU NHỎ BANNER VỪA CHIỀU RỘNG ĐIỆN THOẠI (ĐỨNG & NGANG) ========= */
+    (function initResponsiveBannerScale() {
+      const header = document.querySelector(".site-header");
+      const inner = document.querySelector(".banner-inner");
+      if (!header || !inner) return;
+
+      function updateBannerScale() {
+        const vw = header.clientWidth || window.innerWidth;
+        header.classList.remove("is-scaled", "scale-landscape", "scale-portrait");
+        inner.style.transform = "";
+        header.style.height = "";
+
+        if (vw < 600) {
+          // Điện thoại xoay đứng: chuẩn 540x176 thu tỉ lệ vừa khít 100% màn hình (cao ~105-130px)
+          const refW = 540, refH = 176;
+          const scale = vw / refW;
+          header.classList.add("is-scaled", "scale-portrait");
+          inner.style.transform = `scale(${scale})`;
+          header.style.height = `${Math.round(refH * scale)}px`;
+        } else if (vw < 1024) {
+          // Điện thoại xoay ngang / Tablet: giữ nguyên 1 hàng 3 cột chuẩn 1040x136 rồi thu tỉ lệ vừa khít
+          const refW = 1040, refH = 136;
+          const scale = vw / refW;
+          header.classList.add("is-scaled", "scale-landscape");
+          inner.style.transform = `scale(${scale})`;
+          header.style.height = `${Math.round(refH * scale)}px`;
+        }
+      }
+
+      updateBannerScale();
+      window.addEventListener("resize", updateBannerScale);
+      window.addEventListener("orientationchange", () => setTimeout(updateBannerScale, 120));
     })();
 
     /* ========= HIỆU ỨNG ĐỘNG GIỮA BANNER (PHƯƠNG ÁN 4) ========= */
