@@ -1,361 +1,623 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>HAY HỌC - Soroban Tri Trung</title>
-  <link rel="icon" type="image/png" href="icon.png">
-  <link rel="apple-touch-icon" href="icon.png">
-  <link rel="shortcut icon" href="icon.png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HayHoc — Soroban Tri Trung</title>
+  <meta name="theme-color" content="#1d4ed8" />
+  <meta name="description" content="Cổng học tập HayHoc — Soroban Tri Trung: Toán THCS 6–9, Mô phỏng Vật lý và LMS, Vật lý HSG thang 20 điểm." />
+  <link rel="icon" href="icon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="icon.png" />
+  <link rel="manifest" href="manifest.json" />
   <style>
     :root {
-      --bg: #f4f8fc;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
+      --bg-page: #f2f6fb;
+      --bg-card: #ffffff;
+      --bg-header: #ffffff;
+      --text-main: #0f172a;
+      --text-sub: #475569;
+      --text-muted: #64748b;
       --border: #e2e8f0;
       --primary: #1d4ed8;
       --primary-hover: #1e40af;
-      --accent: #059669;
-      --shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
-      --radius: 16px;
+      --accent-teal: #0f766e;
+      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 12px 30px rgba(15, 23, 42, 0.09);
+      --radius-lg: 18px;
+      --radius-pill: 999px;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
       min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
       display: flex;
       flex-direction: column;
-      line-height: 1.5;
     }
-    .banner-header {
-      background: #ffffff;
+
+    /* Full-width Banner Header */
+    .site-header {
+      width: 100%;
+      background: var(--bg-header);
       border-bottom: 1px solid var(--border);
-      text-align: center;
-      padding: 0.25rem 0.5rem;
-      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.03);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
     }
+
+    .banner-wrap {
+      width: 100%;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(90deg, #f8fbff 0%, #ffffff 50%, #f4fbf8 100%);
+    }
+
     .banner-img {
       width: 100%;
-      max-width: 1000px;
       height: auto;
-      max-height: clamp(110px, 24vh, 220px);
+      max-height: 230px;
       object-fit: contain;
       display: block;
-      margin: 0 auto;
     }
-    main {
+
+    /* Full-width Main Container */
+    .main-container {
       width: 100%;
-      max-width: 980px;
-      margin: 1.35rem auto 2rem;
-      padding: 0 1.25rem;
+      max-width: 100%;
       flex: 1;
-    }
-    .tabs-wrap { text-align: center; margin-bottom: 1.4rem; }
-    .tabs {
-      display: inline-flex;
-      background: var(--card);
-      padding: 0.35rem;
-      border-radius: 999px;
-      box-shadow: var(--shadow);
-      border: 1px solid var(--border);
-    }
-    .tab-btn {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-weight: 600;
-      font-size: 0.95rem;
-      padding: 0.55rem 1.35rem;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-    .tab-btn.active {
-      background: linear-gradient(135deg, #1d4ed8 0%, #059669 100%);
-      color: #fff;
-      box-shadow: 0 3px 12px rgba(29, 78, 216, 0.25);
-    }
-    .section { display: none; }
-    .section.active { display: block; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 1.2rem;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.35rem 1.45rem;
-      box-shadow: var(--shadow);
+      padding: clamp(24px, 3vw, 40px) clamp(16px, 3vw, 48px) 48px;
       display: flex;
       flex-direction: column;
-      gap: 0.75rem;
+      align-items: stretch;
+    }
+
+    /* Centered Segmented Tab Switcher */
+    .tabs-row {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      margin-bottom: clamp(24px, 2.8vw, 36px);
+    }
+
+    .tab-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-main);
+      font-size: 15px;
+      font-weight: 700;
+      padding: 10px 22px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover:not(.active) {
+      background: #f1f5f9;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(90deg, #1d4ed8 0%, #0f766e 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(29, 78, 216, 0.28);
+    }
+
+    /* Full-width Card Grid */
+    .tab-panel {
+      display: none;
+      width: 100%;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .cards-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(16px, 2vw, 28px);
+      align-items: stretch;
+    }
+
+    .cards-grid.teacher-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .app-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      border-radius: var(--radius-lg);
+      padding: clamp(22px, 2.2vw, 30px);
       text-decoration: none;
       color: inherit;
-      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-height: 230px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
-    .card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 30px rgba(29, 78, 216, 0.12);
-      border-color: #93c5fd;
+
+    .app-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: #cbd5e1;
     }
+
     .card-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
+      gap: 12px;
     }
-    .icon-box {
-      width: 46px;
-      height: 46px;
-      border-radius: 12px;
-      display: grid;
-      place-items: center;
-      font-size: 1.4rem;
+
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
-    .tag {
-      font-size: 0.75rem;
+
+    .icon-math {
+      background: #e6f7ef;
+      color: #059669;
+    }
+
+    .icon-physics {
+      background: #ede9fe;
+      color: #6d28d9;
+    }
+
+    .icon-hsg {
+      background: #fef3c7;
+      color: #d97706;
+    }
+
+    .icon-khtn {
+      background: #e0f2fe;
+      color: #0284c7;
+    }
+
+    .card-badge {
+      font-size: 12.5px;
       font-weight: 700;
-      padding: 0.25rem 0.65rem;
-      border-radius: 999px;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+
+    .badge-math {
+      background: #e6f7ef;
+      color: #047857;
+    }
+
+    .badge-physics {
       background: #eff6ff;
       color: #1d4ed8;
     }
-    .tag.green { background: #ecfdf5; color: #047857; }
-    .tag.amber { background: #fffbeb; color: #b45309; }
-    .tag.purple { background: #f5f3ff; color: #6d28d9; }
-    .card h2 { font-size: 1.12rem; font-weight: 700; color: var(--text); }
-    .card p { font-size: 0.91rem; color: var(--muted); flex: 1; }
+
+    .badge-hsg {
+      background: #fffbeb;
+      color: #b45309;
+    }
+
+    .badge-khtn {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .card-title {
+      font-size: clamp(18px, 1.35vw, 22px);
+      font-weight: 800;
+      line-height: 1.3;
+      color: var(--text-main);
+      margin-top: 2px;
+    }
+
+    .card-desc {
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--text-sub);
+      flex: 1;
+    }
+
     .card-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-top: 0.7rem;
-      border-top: 1px solid #f1f5f9;
-      font-size: 0.88rem;
-      font-weight: 600;
+      padding-top: 8px;
+      font-size: 15px;
+      font-weight: 700;
       color: var(--primary);
     }
-    .card:hover .card-footer { color: var(--accent); }
-    .pin-box {
-      max-width: 380px;
-      margin: 1rem auto;
-      background: var(--card);
+
+    .card-arrow {
+      font-size: 18px;
+      transition: transform 0.2s ease;
+    }
+
+    .app-card:hover .card-arrow {
+      transform: translateX(4px);
+    }
+
+    /* Teacher Password Gate */
+    .gate-box {
+      width: 100%;
+      max-width: 460px;
+      margin: 8px auto 0;
+      background: #ffffff;
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 2rem 1.5rem;
+      border-radius: var(--radius-lg);
+      padding: 28px 26px;
+      box-shadow: var(--shadow-sm);
       text-align: center;
-      box-shadow: var(--shadow);
     }
-    .pin-box h3 { font-size: 1.15rem; margin-bottom: 0.35rem; }
-    .pin-box p { font-size: 0.9rem; color: var(--muted); margin-bottom: 1.15rem; }
-    .pin-form { display: flex; gap: 0.5rem; }
-    .pin-input {
+
+    .gate-box h2 {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .gate-box p {
+      font-size: 14.5px;
+      color: var(--text-sub);
+      margin-bottom: 18px;
+      line-height: 1.5;
+    }
+
+    .gate-form {
+      display: flex;
+      gap: 10px;
+    }
+
+    .gate-input {
       flex: 1;
-      padding: 0.65rem 0.9rem;
+      height: 44px;
       border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      font-size: 1rem;
+      border-radius: 12px;
+      padding: 0 14px;
+      font-size: 15px;
       outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .pin-input:focus { border-color: var(--primary); }
-    .pin-submit {
-      background: var(--primary);
-      color: #fff;
+
+    .gate-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+    }
+
+    .gate-submit {
+      height: 44px;
+      padding: 0 20px;
       border: none;
-      padding: 0.65rem 1.15rem;
-      border-radius: 10px;
-      font-weight: 600;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
       cursor: pointer;
+      transition: background 0.2s ease;
       white-space: nowrap;
     }
-    .pin-submit:hover { background: var(--primary-hover); }
-    .pin-error { color: #dc2626; font-size: 0.85rem; margin-top: 0.65rem; min-height: 1.2em; }
-    footer {
-      text-align: center;
-      padding: 1.1rem 1rem;
-      font-size: 0.86rem;
-      color: var(--muted);
-      border-top: 1px solid var(--border);
-      background: #ffffff;
+
+    .gate-submit:hover {
+      background: var(--primary-hover);
     }
-    footer strong { color: var(--text); }
-    @media (max-width: 600px) {
-      .banner-header { padding: 0; }
-      .banner-img { max-height: none; }
-      main { margin-top: 1rem; padding: 0 0.9rem; }
-      .tab-btn { font-size: 0.9rem; padding: 0.5rem 1.05rem; }
+
+    .gate-error {
+      margin-top: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #dc2626;
+      display: none;
+    }
+
+    /* Full-width Footer */
+    .site-footer {
+      width: 100%;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      padding: 16px clamp(16px, 3vw, 48px);
+      text-align: center;
+      font-size: 14px;
+      color: var(--text-sub);
+    }
+
+    .site-footer strong {
+      color: var(--text-main);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1120px) {
+      .cards-grid.teacher-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 900px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 620px) {
+      .cards-grid,
+      .cards-grid.teacher-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .tab-btn {
+        font-size: 14px;
+        padding: 9px 16px;
+      }
+
+      .gate-form {
+        flex-direction: column;
+      }
     }
   </style>
 </head>
 <body>
-  <header class="banner-header">
-    <img src="banner.png" alt="HAY HỌC - Soroban Tri Trung - 0987.291.348" class="banner-img">
+  <!-- Full-width Banner -->
+  <header class="site-header">
+    <div class="banner-wrap">
+      <img src="banner.png" alt="HAY HỌC — Soroban Tri Trung • Hotline/Zalo: 0987.291.348" class="banner-img" />
+    </div>
   </header>
 
-  <main>
-    <div class="tabs-wrap">
-      <div class="tabs" role="tablist">
-        <button class="tab-btn active" id="tab-student" onclick="switchTab('student')">📚 Góc Học Sinh</button>
-        <button class="tab-btn" id="tab-teacher" onclick="switchTab('teacher')">🔒 Góc Giáo Viên</button>
+  <!-- Full-width Main Area -->
+  <main class="main-container">
+    <nav class="tabs-row" aria-label="Chuyển đổi góc học tập">
+      <div class="tab-switcher" role="tablist">
+        <button class="tab-btn active" id="tab-student" role="tab" aria-selected="true" aria-controls="panel-student" onclick="switchTab('student')">
+          <span aria-hidden="true">📚</span>
+          <span>Góc Học Sinh</span>
+        </button>
+        <button class="tab-btn" id="tab-teacher" role="tab" aria-selected="false" aria-controls="panel-teacher" onclick="switchTab('teacher')">
+          <span aria-hidden="true">🔒</span>
+          <span>Góc Giáo Viên</span>
+        </button>
       </div>
-    </div>
+    </nav>
 
-    <section id="sec-student" class="section active">
-      <div class="grid" id="grid-student"></div>
+    <!-- Góc Học Sinh: Thứ tự Toán → Mô phỏng → HSG lý -->
+    <section class="tab-panel active" id="panel-student" role="tabpanel" aria-labelledby="tab-student">
+      <div class="cards-grid">
+        <!-- 1. Toán -->
+        <a class="app-card" href="https://script.google.com/macros/s/AKfycbzzN2fRZmtprvMoHzNKqd3RXARQytOaMRHhPuQNMu8U9575rrzeIsI-5QkbDdN2SBQzng/exec" target="_blank" rel="noopener noreferrer">
+          <div class="card-top">
+            <span class="card-icon icon-math" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 20h18L3 4v16z"></path>
+                <path d="M7 16h6"></path>
+              </svg>
+            </span>
+            <span class="card-badge badge-math">v3.0</span>
+          </div>
+          <h2 class="card-title">Toán THCS 6–9 và Nộp bài AI</h2>
+          <p class="card-desc">Kho bài giảng HTML tương tác đủ 4 khối 6–9, nộp bài tập và quét phiếu trả lời trắc nghiệm.</p>
+          <div class="card-footer">
+            <span>Mở ứng dụng</span>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+
+        <!-- 2. Mô phỏng -->
+        <a class="app-card" href="https://script.google.com/macros/s/AKfycbwN9w638lTxF0jyBe9__i6IfkBj8RgkveTBwvF6X3e77fwwNWaH7_jENMEfHaP2pcED/exec" target="_blank" rel="noopener noreferrer">
+          <div class="card-top">
+            <span class="card-icon icon-physics" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="2.2"></circle>
+                <ellipse cx="12" cy="12" rx="9" ry="4"></ellipse>
+                <ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(60 12 12)"></ellipse>
+                <ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(120 12 12)"></ellipse>
+              </svg>
+            </span>
+            <span class="card-badge badge-physics">v3.2</span>
+          </div>
+          <h2 class="card-title">Mô phỏng Vật lý và LMS</h2>
+          <p class="card-desc">Kho bài mô phỏng Vật lý tương tác trực quan, bài tập tự luyện và bảng nhập hình học.</p>
+          <div class="card-footer">
+            <span>Mở ứng dụng</span>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+
+        <!-- 3. HSG lý -->
+        <a class="app-card" href="https://script.google.com/macros/s/AKfycbwOERwrd7H8qMwEjdPmpPQ5EEP10EorvN1o5MjIDRzjCQ1rP776VgakYh1DtiLL5ASoOQ/exec" target="_blank" rel="noopener noreferrer">
+          <div class="card-top">
+            <span class="card-icon icon-hsg" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 21h8"></path>
+                <path d="M12 17v4"></path>
+                <path d="M7 4h10v5a5 5 0 0 1-10 0V4z"></path>
+                <path d="M7 6H4v2a3 3 0 0 0 3 3"></path>
+                <path d="M17 6h3v2a3 3 0 0 1-3 3"></path>
+              </svg>
+            </span>
+            <span class="card-badge badge-hsg">HSG 20đ</span>
+          </div>
+          <h2 class="card-title">Vật lý HSG (Thang 20 điểm)</h2>
+          <p class="card-desc">Cổng nộp bài, chấm điểm và tra cứu kết quả luyện thi Học sinh giỏi Vật lý thang 20 điểm.</p>
+          <div class="card-footer">
+            <span>Mở ứng dụng</span>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+      </div>
     </section>
 
-    <section id="sec-teacher" class="section">
-      <div id="teacher-lock" class="pin-box">
-        <h3>Khu vực dành cho Giáo viên</h3>
-        <p>Nhập mật khẩu để mở nhanh các công cụ chấm bài và quản trị lớp học.</p>
-        <form class="pin-form" onsubmit="unlockTeacher(event)">
-          <input type="password" id="pin-input" class="pin-input" placeholder="Nhập mật khẩu" autocomplete="off">
-          <button type="submit" class="pin-submit">Mở khóa</button>
+    <!-- Góc Giáo Viên -->
+    <section class="tab-panel" id="panel-teacher" role="tabpanel" aria-labelledby="tab-teacher">
+      <div class="gate-box" id="teacher-gate">
+        <h2>🔒 Xác thực Giáo viên</h2>
+        <p>Vui lòng nhập mật khẩu giáo viên để mở các công cụ quản lý và chấm bài.</p>
+        <form class="gate-form" onsubmit="unlockTeacher(event)">
+          <input type="password" id="teacher-pwd" class="gate-input" placeholder="Nhập mật khẩu..." autocomplete="current-password" required />
+          <button type="submit" class="gate-submit">Mở khóa</button>
         </form>
-        <div class="pin-error" id="pin-error"></div>
+        <div class="gate-error" id="gate-error">Mật khẩu chưa đúng, vui lòng thử lại.</div>
       </div>
-      <div class="grid" id="grid-teacher" style="display: none;"></div>
+
+      <div class="cards-grid teacher-grid" id="teacher-cards" style="display: none;">
+        <!-- 1. Toán -->
+        <a class="app-card" href="https://script.google.com/macros/s/AKfycbzzN2fRZmtprvMoHzNKqd3RXARQytOaMRHhPuQNMu8U9575rrzeIsI-5QkbDdN2SBQzng/exec" target="_blank" rel="noopener noreferrer">
+          <div class="card-top">
+            <span class="card-icon icon-math" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 20h18L3 4v16z"></path>
+                <path d="M7 16h6"></path>
+              </svg>
+            </span>
+            <span class="card-badge badge-math">v3.0</span>
+          </div>
+          <h2 class="card-title">Chấm Toán THCS 6–9</h2>
+          <p class="card-desc">Quản lý kho bài giảng, đề kiểm tra định kỳ và chấm bài AI cho học sinh lớp 6–9.</p>
+          <div class="card-footer">
+            <span>Mở ứng dụng</span>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+
+        <!-- 2. Mô phỏng -->
+        <a class="app-card" href="https://script.google.com/macros/s/AKfycbwN9w638lTxF0jyBe9__i6IfkBj8RgkveTBwvF6X3e77fwwNWaH7_jENMEfHaP2pcED/exec" target="_blank" rel="noopener noreferrer">
+          <div class="card-top">
+            <span class="card-icon icon-physics" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="2.2"></circle>
+                <ellipse cx="12" cy="12" rx="9" ry="4"></ellipse>
+                <ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(60 12 12)"></ellipse>
+                <ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(120 12 12)"></ellipse>
+              </svg>
+            </span>
+            <span class="card-badge badge-physics">v3.2</span>
+          </div>
+          <h2 class="card-title">Mô phỏng Vật lý và LMS</h2>
+          <p class="card-desc">Đồng bộ kho mô phỏng, giám sát học tập 5 phút và quản lý tài khoản học sinh.</p>
+          <div class="card-footer">
+            <span>Mở ứng dụng</span>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+
+        <!-- 3. HSG lý -->
+        <a class="app-card" href="https://script.google.com/macros/s/AKfycbwOERwrd7H8qMwEjdPmpPQ5EEP10EorvN1o5MjIDRzjCQ1rP776VgakYh1DtiLL5ASoOQ/exec" target="_blank" rel="noopener noreferrer">
+          <div class="card-top">
+            <span class="card-icon icon-hsg" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 21h8"></path>
+                <path d="M12 17v4"></path>
+                <path d="M7 4h10v5a5 5 0 0 1-10 0V4z"></path>
+                <path d="M7 6H4v2a3 3 0 0 0 3 3"></path>
+                <path d="M17 6h3v2a3 3 0 0 1-3 3"></path>
+              </svg>
+            </span>
+            <span class="card-badge badge-hsg">HSG 20đ</span>
+          </div>
+          <h2 class="card-title">Chấm Vật lý HSG (20đ)</h2>
+          <p class="card-desc">Hệ thống quản lý đề, chấm bài và tổng hợp điểm thi Học sinh giỏi Vật lý thang 20 điểm.</p>
+          <div class="card-footer">
+            <span>Mở ứng dụng</span>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+
+        <!-- 4. KHTN Lý - Hóa - Sinh -->
+        <a class="app-card" href="https://script.google.com/macros/s/AKfycbxBsCU1JFCjp1EyH5g0h2S-be9_CsZcsqTPNM5U18VsYCJvPjp0GNvYsotoIi2xWDhgGg/exec" target="_blank" rel="noopener noreferrer">
+          <div class="card-top">
+            <span class="card-icon icon-khtn" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 3h6"></path>
+                <path d="M10 3v6.5L5.2 18a2 2 0 0 0 1.7 3h10.2a2 2 0 0 0 1.7-3L14 9.5V3"></path>
+                <path d="M8.5 14h7"></path>
+              </svg>
+            </span>
+            <span class="card-badge badge-khtn">v3.2</span>
+          </div>
+          <h2 class="card-title">Chấm KHTN (Lý – Hóa – Sinh)</h2>
+          <p class="card-desc">Cổng chấm bài và quản lý kết quả kiểm tra Khoa học tự nhiên THCS.</p>
+          <div class="card-footer">
+            <span>Mở ứng dụng</span>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+      </div>
     </section>
   </main>
 
-  <footer>
-    <strong>HAY HỌC</strong> — Soroban Tri Trung • Hotline/Zalo: <strong>0987.291.348</strong>
+  <!-- Full-width Footer -->
+  <footer class="site-footer">
+    <strong>HAY HỌC</strong> — Soroban Tri Trung &bull; Hotline/Zalo: <strong>0987.291.348</strong>
   </footer>
 
   <script>
-    // Mật khẩu Góc Giáo Viên (đổi tùy ý, hoặc để "" nếu muốn mở luôn không cần mật khẩu)
-    const TEACHER_PASS = "Ledc@997348";
-
-    const LINKS = {
-      toan:  "https://script.google.com/macros/s/AKfycbzzN2fRZmtprvMoHzNKqd3RXARQytOaMRHhPuQNMu8U9575rrzeIsI-5QkbDdN2SBQzng/exec",
-      vatly: "https://script.google.com/macros/s/AKfycbwN9w638lTxF0jyBe9__i6IfkBj8RgkveTBwvF6X3e77fwwNWaH7_jENMEfHaP2pcED/exec",
-      khtn:  "https://script.google.com/macros/s/AKfycbxBsCU1JFCjp1EyH5g0h2S-be9_CsZcsqTPNM5U18VsYCJvPjp0GNvYsotoIi2xWDhgGg/exec",
-      hsg:   "https://script.google.com/macros/s/AKfycbwOERwrd7H8qMwEjdPmpPQ5EEP10EorvN1o5MjIDRzjCQ1rP776VgakYh1DtiLL5ASoOQ/exec"
-    };
-
-    const APPS = {
-      student: [
-        {
-          title: "Mô phỏng Vật lý và LMS",
-          version: "v3.1",
-          badgeClass: "",
-          icon: "⚛️",
-          iconBg: "#eff6ff",
-          desc: "Kho bài mô phỏng Vật lý tương tác trực quan, bài tập tự luyện và bảng nháp hình học.",
-          url: LINKS.vatly
-        },
-        {
-          title: "Toán THCS 6–9 và Nộp bài AI",
-          version: "v3.0",
-          badgeClass: "green",
-          icon: "📐",
-          iconBg: "#ecfdf5",
-          desc: "Kho bài giảng HTML tương tác đủ 4 khối 6–9, nộp bài tập và quét phiếu trả lời trắc nghiệm.",
-          url: LINKS.toan
-        },
-        {
-          title: "Vật lý HSG (Thang 20 điểm)",
-          version: "HSG 20đ",
-          badgeClass: "amber",
-          icon: "🏆",
-          iconBg: "#fffbeb",
-          desc: "Cổng nộp bài, chấm điểm và tra cứu kết quả luyện thi Học sinh giỏi Vật lý thang 20 điểm.",
-          url: LINKS.hsg
-        }
-      ],
-      teacher: [
-        {
-          title: "Chấm bài KHTN (Lý - Hóa - Sinh)",
-          version: "v3.2",
-          badgeClass: "green",
-          icon: "🧪",
-          iconBg: "#ecfdf5",
-          desc: "Quản trị giáo viên thang 10 điểm, khóa cấu hình đề thi, kế thừa barem và chấm tự luận.",
-          url: LINKS.khtn
-        },
-        {
-          title: "Chấm điểm Vật lý HSG 20 điểm",
-          version: "Thang 20đ",
-          badgeClass: "amber",
-          icon: "🏆",
-          iconBg: "#fffbeb",
-          desc: "Hệ thống chấm điểm tự động và quản lý bài thi đội tuyển Học sinh giỏi Vật lý.",
-          url: LINKS.hsg
-        },
-        {
-          title: "Quản trị Chấm Toán THCS 6–9",
-          version: "v3.0",
-          badgeClass: "purple",
-          icon: "📐",
-          iconBg: "#f5f3ff",
-          desc: "Chấm bài tự động 4 khối 6–9, tổng hợp bảng điểm và quản lý kho bài giảng Toán.",
-          url: LINKS.toan
-        },
-        {
-          title: "Quản trị Mô phỏng Vật lý",
-          version: "v3.1",
-          badgeClass: "",
-          icon: "⚛️",
-          iconBg: "#eff6ff",
-          desc: "Quản lý học liệu mô phỏng, giao bài tập tự luyện và theo dõi tiến độ học sinh.",
-          url: LINKS.vatly
-        }
-      ]
-    };
-
-    function renderCards(list, containerId) {
-      const el = document.getElementById(containerId);
-      el.innerHTML = list.map(app => `
-        <a class="card" href="${app.url}" target="_blank" rel="noopener noreferrer">
-          <div class="card-top">
-            <div class="icon-box" style="background:${app.iconBg}">${app.icon}</div>
-            <span class="tag ${app.badgeClass}">${app.version}</span>
-          </div>
-          <h2>${app.title}</h2>
-          <p>${app.desc}</p>
-          <div class="card-footer">
-            <span>Mở ứng dụng</span>
-            <span>→</span>
-          </div>
-        </a>
-      `).join("");
-    }
+    // Thay bằng mật khẩu Góc Giáo Viên hiện tại của bạn trước khi đưa lên GitHub
+    const TEACHER_PASSWORD = "THAY_MAT_KHAU_CUA_BAN";
 
     function switchTab(tab) {
-      document.getElementById("tab-student").classList.toggle("active", tab === "student");
-      document.getElementById("tab-teacher").classList.toggle("active", tab === "teacher");
-      document.getElementById("sec-student").classList.toggle("active", tab === "student");
-      document.getElementById("sec-teacher").classList.toggle("active", tab === "teacher");
+      const isStudent = tab === "student";
+      document.getElementById("tab-student").classList.toggle("active", isStudent);
+      document.getElementById("tab-student").setAttribute("aria-selected", String(isStudent));
+      document.getElementById("tab-teacher").classList.toggle("active", !isStudent);
+      document.getElementById("tab-teacher").setAttribute("aria-selected", String(!isStudent));
 
-      if (tab === "teacher") {
-        const unlocked = !TEACHER_PASS || sessionStorage.getItem("hayhoc_teacher_ok") === "1";
-        document.getElementById("teacher-lock").style.display = unlocked ? "none" : "block";
-        document.getElementById("grid-teacher").style.display = unlocked ? "grid" : "none";
-        if (!unlocked) setTimeout(() => document.getElementById("pin-input").focus(), 100);
-      }
+      document.getElementById("panel-student").classList.toggle("active", isStudent);
+      document.getElementById("panel-teacher").classList.toggle("active", !isStudent);
     }
 
     function unlockTeacher(e) {
       e.preventDefault();
-      const val = document.getElementById("pin-input").value.trim();
-      const err = document.getElementById("pin-error");
-      if (val === TEACHER_PASS) {
-        sessionStorage.setItem("hayhoc_teacher_ok", "1");
-        err.textContent = "";
-        switchTab("teacher");
+      const input = document.getElementById("teacher-pwd").value.trim();
+      const err = document.getElementById("gate-error");
+      if (input === TEACHER_PASSWORD) {
+        err.style.display = "none";
+        document.getElementById("teacher-gate").style.display = "none";
+        document.getElementById("teacher-cards").style.display = "grid";
       } else {
-        err.textContent = "Mật khẩu chưa đúng, vui lòng thử lại.";
-        document.getElementById("pin-input").select();
+        err.style.display = "block";
       }
     }
-
-    renderCards(APPS.student, "grid-student");
-    renderCards(APPS.teacher, "grid-teacher");
   </script>
 </body>
 </html>
