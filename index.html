@@ -8,7 +8,7 @@
   <link rel="apple-touch-icon" href="icon.png">
   <link rel="shortcut icon" href="icon.png">
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#1d4ed8">
+  <meta name="theme-color" content="#0c4a6e">
   <style>
     :root {
       --bg: #f4f8fc;
@@ -42,18 +42,18 @@
     .hero-banner {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(115deg, #ffffff 0%, #f3f8ff 55%, #eefaf5 100%);
-      border-bottom: 1px solid #dbeafe;
-      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+      background: linear-gradient(115deg, #0c4a6e 0%, #0369a1 48%, #0d9488 100%);
+      border-bottom: 2px solid #2dd4bf;
+      box-shadow: 0 8px 26px rgba(12, 74, 110, 0.20);
     }
 
     .ticker-bar {
       width: 100%;
       overflow: hidden;
       padding: 0.34rem 0;
-      background: #eff6ff;
-      color: #0f172a;
-      border-bottom: 1px solid #dbeafe;
+      background: rgba(8, 47, 73, 0.74);
+      color: #f0fdfa;
+      border-bottom: 1px solid rgba(94, 234, 212, 0.22);
       user-select: none;
     }
     .ticker-track {
@@ -90,8 +90,8 @@
       border-radius: 50%;
       font-size: 0.7rem;
       font-weight: 800;
-      background: #dcfce7;
-      color: #059669;
+      background: rgba(45, 212, 191, 0.24);
+      color: #5eead4;
       flex-shrink: 0;
     }
 
@@ -117,7 +117,7 @@
       width: 52px;
       height: 52px;
       flex-shrink: 0;
-      filter: drop-shadow(0 4px 10px rgba(29, 78, 216, 0.2));
+      filter: drop-shadow(0 4px 12px rgba(45, 212, 191, 0.35));
     }
 
     .brand-text h1 {
@@ -125,7 +125,8 @@
       font-weight: 900;
       letter-spacing: 0.02em;
       line-height: 1.05;
-      color: #0f172a;
+      color: #ffffff;
+      text-shadow: 0 2px 10px rgba(8, 47, 73, 0.35);
     }
 
     .brand-meta {
@@ -139,7 +140,7 @@
     .brand-sub {
       font-size: clamp(0.82rem, 1.5vw, 0.98rem);
       font-weight: 600;
-      color: #475569;
+      color: #ccfbf1;
     }
 
     .hotline-pill {
@@ -152,14 +153,14 @@
       font-weight: 700;
       letter-spacing: 0.02em;
       text-decoration: none;
-      color: #ffffff;
-      background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
-      box-shadow: 0 3px 10px rgba(29, 78, 216, 0.24);
+      color: #0369a1;
+      background: #ffffff;
+      box-shadow: 0 3px 12px rgba(8, 47, 73, 0.28);
       transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
     .hotline-pill:hover {
       transform: translateY(-1px);
-      box-shadow: 0 5px 14px rgba(29, 78, 216, 0.32);
+      box-shadow: 0 5px 16px rgba(8, 47, 73, 0.38);
     }
 
     .stage-wrap {
@@ -540,10 +541,10 @@
     <div class="hero-body">
       <div class="brand-col">
         <svg class="cap-logo" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo mũ cử nhân">
-          <path d="M60 16L10 42L60 68L110 42L60 16Z" fill="#2563EB"/>
-          <path d="M60 16L110 42L60 68V16Z" fill="#1D4ED8"/>
-          <path d="M28 56V82C28 85 43 96 60 100C77 96 92 85 92 82V56L60 72L28 56Z" fill="#2563EB"/>
-          <path d="M60 72L92 56V82C92 85 77 96 60 100V72Z" fill="#1E40AF"/>
+          <path d="M60 16L10 42L60 68L110 42L60 16Z" fill="#38BDF8" stroke="#E0F2FE" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M60 16L110 42L60 68V16Z" fill="#0284C7"/>
+          <path d="M28 56V82C28 85 43 96 60 100C77 96 92 85 92 82V56L60 72L28 56Z" fill="#0C4A6E"/>
+          <path d="M60 72L92 56V82C92 85 77 96 60 100V72Z" fill="#082F49"/>
           <path d="M28 74C38 80 49 87 60 93C71 87 82 80 92 74V83C82 89 71 96 60 102C49 96 38 89 28 83V74Z" fill="#EAB308"/>
           <ellipse cx="60" cy="42" rx="7" ry="4.5" fill="#FACC15"/>
           <path d="M63 42L96 52V82" stroke="#FACC15" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -806,15 +807,21 @@
       return { c, w, h };
     }
 
-    // ===== 3. BANNER MẪU 1: PYTHAGORE + HỆ MẶT TRỜI ELIP THU NHỎ =====
+    // ===== 3. BANNER MẪU 2 (XANH ĐẠI DƯƠNG -> NGỌC LAM): PYTHAGORE + HỆ MẶT TRỜI ELIP PHÁT SÁNG =====
     const bannerCv = document.getElementById("bannerCanvas");
     const bCtx = bannerCv.getContext("2d");
+    const bannerStars = Array.from({ length: 18 }, (_, i) => ({
+      x: ((i * 0.29 + 0.07) % 0.96) + 0.02,
+      y: ((i * 0.43 + 0.11) % 0.88) + 0.06,
+      r: 0.9 + (i % 3) * 0.55,
+      p: i * 1.1
+    }));
     const planets = [
-      { rx: 21, ry: 8,  speed: 1.85, size: 2.8, color: "#64748b", phase: 0.4 },
-      { rx: 34, ry: 13, speed: 1.25, size: 3.7, color: "#f59e0b", phase: 2.2 },
-      { rx: 50, ry: 19, speed: 0.82, size: 4.9, color: "#2563eb", phase: 4.1, hasMoon: true },
-      { rx: 67, ry: 25, speed: 0.56, size: 3.9, color: "#ef4444", phase: 1.1 },
-      { rx: 86, ry: 32, speed: 0.36, size: 5.0, color: "#d97706", phase: 5.0, hasRing: true }
+      { rx: 22, ry: 8.5, speed: 1.75, size: 3.0, color: "#e2e8f0", phase: 0.4 },
+      { rx: 36, ry: 13.5, speed: 1.20, size: 4.0, color: "#fcd34d", phase: 2.2 },
+      { rx: 52, ry: 19.5, speed: 0.82, size: 4.9, color: "#60a5fa", phase: 4.1, hasMoon: true },
+      { rx: 70, ry: 25.5, speed: 0.56, size: 3.9, color: "#fca5a5", phase: 1.1 },
+      { rx: 89, ry: 32.5, speed: 0.36, size: 5.2, color: "#fb923c", phase: 5.0, hasRing: true }
     ];
 
     function drawBanner(t) {
@@ -822,69 +829,91 @@
       const h = bannerCv.parentElement.clientHeight;
       bCtx.clearRect(0, 0, w, h);
 
-      const sScale = Math.min(1.05, Math.max(0.68, Math.min(w / 280, h / 82)));
+      // Các hạt sao nhỏ lấp lánh tạo chiều sâu không gian
+      bannerStars.forEach((s) => {
+        bCtx.save();
+        bCtx.globalAlpha = 0.35 + 0.65 * Math.abs(Math.sin(t * 1.4 + s.p));
+        bCtx.fillStyle = "rgba(204, 251, 241, 0.62)";
+        bCtx.beginPath();
+        bCtx.arc(s.x * w, s.y * h, s.r, 0, Math.PI * 2);
+        bCtx.fill();
+        bCtx.restore();
+      });
+
+      const showPythag = w >= 260;
+      const sScale = Math.min(1.06, Math.max(0.68, Math.min(w / 280, h / 82)));
       const mScale = Math.min(1.05, Math.max(0.75, h / 92));
 
-      // Đường tròn Pythagore
-      const mx = w * 0.22, my = h * 0.44, r = 24 * mScale;
-      const ang = -t * 1.1;
-      const px = mx + Math.cos(ang) * r, py = my + Math.sin(ang) * r;
-      bCtx.strokeStyle = "rgba(29, 78, 216, 0.34)";
-      bCtx.lineWidth = 1.4;
-      bCtx.beginPath(); bCtx.arc(mx, my, r, 0, Math.PI * 2); bCtx.stroke();
-      bCtx.strokeStyle = "rgba(100, 116, 139, 0.32)";
-      bCtx.lineWidth = 1;
-      bCtx.beginPath();
-      bCtx.moveTo(mx - r - 8, my); bCtx.lineTo(mx + r + 8, my);
-      bCtx.moveTo(mx, my - r - 8); bCtx.lineTo(mx, my + r + 8);
-      bCtx.stroke();
-      bCtx.fillStyle = "rgba(37, 99, 235, 0.14)";
-      bCtx.beginPath(); bCtx.moveTo(mx, my); bCtx.lineTo(px, py); bCtx.lineTo(px, my); bCtx.closePath();
-      bCtx.fill();
-      bCtx.strokeStyle = "#1d4ed8"; bCtx.lineWidth = 1.5; bCtx.stroke();
-      bCtx.fillStyle = "#059669";
-      bCtx.beginPath(); bCtx.arc(px, py, 3.4 * mScale, 0, Math.PI * 2); bCtx.fill();
-      bCtx.font = `700 ${Math.round(10.5 * mScale)}px system-ui, sans-serif`;
-      bCtx.fillStyle = "#1e3a8a";
-      bCtx.fillText("a² + b² = c²", mx - 28 * mScale, my + r + 14 * mScale);
+      // Đường tròn Pythagore phát sáng xanh ngọc
+      if (showPythag) {
+        const mx = w * 0.22, my = h * 0.44, r = 24 * mScale;
+        const ang = -t * 1.05;
+        const px = mx + Math.cos(ang) * r, py = my + Math.sin(ang) * r;
+        bCtx.strokeStyle = "rgba(153, 246, 228, 0.48)";
+        bCtx.lineWidth = 1.4;
+        bCtx.beginPath(); bCtx.arc(mx, my, r, 0, Math.PI * 2); bCtx.stroke();
 
-      // Hệ Mặt Trời elip thu nhỏ
+        bCtx.strokeStyle = "rgba(153, 246, 228, 0.24)";
+        bCtx.lineWidth = 1;
+        bCtx.beginPath();
+        bCtx.moveTo(mx - r - 8, my); bCtx.lineTo(mx + r + 8, my);
+        bCtx.moveTo(mx, my - r - 8); bCtx.lineTo(mx, my + r + 8);
+        bCtx.stroke();
+
+        bCtx.fillStyle = "rgba(45, 212, 191, 0.24)";
+        bCtx.beginPath(); bCtx.moveTo(mx, my); bCtx.lineTo(px, py); bCtx.lineTo(px, my); bCtx.closePath();
+        bCtx.fill();
+        bCtx.strokeStyle = "#5eead4"; bCtx.lineWidth = 1.7; bCtx.stroke();
+
+        bCtx.fillStyle = "#fde047";
+        bCtx.beginPath(); bCtx.arc(px, py, 3.6 * mScale, 0, Math.PI * 2); bCtx.fill();
+
+        bCtx.font = `700 ${Math.round(10.5 * mScale)}px system-ui, sans-serif`;
+        bCtx.fillStyle = "#f0fdfa";
+        bCtx.textAlign = "center";
+        bCtx.fillText("a² + b² = c²", mx, my + r + 14 * mScale);
+        bCtx.textAlign = "start";
+      }
+
+      // Hệ Mặt Trời elip thu nhỏ rực sáng trên nền xanh ngọc lam
       bCtx.save();
-      bCtx.translate(w * 0.68, h * 0.50);
-      bCtx.rotate(-0.11);
+      bCtx.translate(showPythag ? w * 0.68 : w * 0.50, h * 0.50);
+      bCtx.rotate(-0.12);
       for (const p of planets) {
-        bCtx.strokeStyle = "rgba(37, 99, 235, 0.22)";
-        bCtx.lineWidth = 1.1;
+        bCtx.strokeStyle = "rgba(153, 246, 228, 0.36)";
+        bCtx.lineWidth = 1.15;
         bCtx.beginPath(); bCtx.ellipse(0, 0, p.rx * sScale, p.ry * sScale, 0, 0, Math.PI * 2); bCtx.stroke();
       }
       const e = planets[2], eAng = t * e.speed + e.phase;
       const ex = Math.cos(eAng) * e.rx * sScale, ey = Math.sin(eAng) * e.ry * sScale;
-      bCtx.fillStyle = "rgba(16, 185, 129, 0.15)";
+      bCtx.fillStyle = "rgba(94, 234, 212, 0.16)";
       bCtx.beginPath(); bCtx.moveTo(0, 0); bCtx.lineTo(ex, ey); bCtx.lineTo(ex, 0); bCtx.closePath(); bCtx.fill();
-      bCtx.save(); bCtx.setLineDash([3.5, 2.5]); bCtx.strokeStyle = "#059669"; bCtx.lineWidth = 1.3; bCtx.stroke(); bCtx.restore();
+      bCtx.save(); bCtx.setLineDash([3.5, 2.5]); bCtx.strokeStyle = "#5eead4"; bCtx.lineWidth = 1.3; bCtx.stroke(); bCtx.restore();
 
       const pulse = 1 + 0.08 * Math.sin(t * 2.6);
-      const grad = bCtx.createRadialGradient(0, 0, 2, 0, 0, 19 * sScale * pulse);
-      grad.addColorStop(0, "#fef9c3"); grad.addColorStop(0.38, "#facc15");
-      grad.addColorStop(0.72, "rgba(245, 158, 11, 0.35)"); grad.addColorStop(1, "rgba(245, 158, 11, 0)");
+      const grad = bCtx.createRadialGradient(0, 0, 2, 0, 0, 22 * sScale * pulse);
+      grad.addColorStop(0, "#fef9c3");
+      grad.addColorStop(0.32, "#fde047");
+      grad.addColorStop(0.65, "rgba(251, 191, 36, 0.52)");
+      grad.addColorStop(1, "rgba(251, 191, 36, 0)");
       bCtx.fillStyle = grad;
-      bCtx.beginPath(); bCtx.arc(0, 0, 19 * sScale * pulse, 0, Math.PI * 2); bCtx.fill();
-      bCtx.fillStyle = "#f59e0b";
-      bCtx.beginPath(); bCtx.arc(0, 0, 8.5 * sScale, 0, Math.PI * 2); bCtx.fill();
+      bCtx.beginPath(); bCtx.arc(0, 0, 22 * sScale * pulse, 0, Math.PI * 2); bCtx.fill();
+      bCtx.fillStyle = "#fde047";
+      bCtx.beginPath(); bCtx.arc(0, 0, 8.8 * sScale, 0, Math.PI * 2); bCtx.fill();
 
       for (const p of planets) {
         const a = t * p.speed + p.phase;
         const x = Math.cos(a) * p.rx * sScale, y = Math.sin(a) * p.ry * sScale;
         if (p.hasRing) {
-          bCtx.strokeStyle = "rgba(180, 83, 9, 0.72)"; bCtx.lineWidth = 1.5;
-          bCtx.beginPath(); bCtx.ellipse(x, y, p.size * 2.1 * sScale, p.size * 0.66 * sScale, 0.35, 0, Math.PI * 2); bCtx.stroke();
+          bCtx.strokeStyle = "rgba(253, 224, 71, 0.74)"; bCtx.lineWidth = 1.6;
+          bCtx.beginPath(); bCtx.ellipse(x, y, p.size * 2.15 * sScale, p.size * 0.68 * sScale, 0.30, 0, Math.PI * 2); bCtx.stroke();
         }
         bCtx.fillStyle = p.color;
         bCtx.beginPath(); bCtx.arc(x, y, p.size * sScale, 0, Math.PI * 2); bCtx.fill();
         if (p.hasMoon) {
           const ma = t * 4.5;
-          bCtx.fillStyle = "#475569";
-          bCtx.beginPath(); bCtx.arc(x + Math.cos(ma) * 9 * sScale, y + Math.sin(ma) * 5.8 * sScale, 1.8 * sScale, 0, Math.PI * 2); bCtx.fill();
+          bCtx.fillStyle = "#f1f5f9";
+          bCtx.beginPath(); bCtx.arc(x + Math.cos(ma) * 9.2 * sScale, y + Math.sin(ma) * 5.6 * sScale, 1.8 * sScale, 0, Math.PI * 2); bCtx.fill();
         }
       }
       bCtx.restore();
