@@ -23,6 +23,11 @@
       --radius: 16px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
     body {
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
       background: var(--bg);
@@ -91,9 +96,10 @@
     }
 
     .hero-body {
-      max-width: 1040px;
+      width: 100%;
+      max-width: 100%;
       margin: 0 auto;
-      padding: 0.5rem 1.25rem;
+      padding: 0.5rem clamp(0.85rem, 2.2vw, 2rem);
       display: grid;
       grid-template-columns: auto minmax(160px, 1fr);
       align-items: center;
@@ -171,9 +177,9 @@
     /* ===== MAIN PORTAL — LƯỚI 2x2 CÓ CỬA SỔ MÔ PHỎNG TƯƠNG TÁC TRỰC TIẾP ===== */
     main {
       width: 100%;
-      max-width: 1040px;
+      max-width: 100%;
       margin: 1.25rem auto 2.2rem;
-      padding: 0 1.1rem;
+      padding: 0 clamp(0.85rem, 2.2vw, 2rem);
       flex: 1;
     }
     .tabs-wrap { text-align: center; margin-bottom: 1.35rem; }
@@ -2270,6 +2276,7 @@
     }
 
     window.addEventListener("resize", resizeAll);
+    window.addEventListener("orientationchange", () => setTimeout(resizeAll, 150));
     window.addEventListener("load", () => {
       resizeAll();
       if (rafId) cancelAnimationFrame(rafId);
